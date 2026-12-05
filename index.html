@@ -116,6 +116,13 @@ body{background:transparent}
 .ca .hd{position:absolute;top:16%;left:50%;width:34%;aspect-ratio:1;margin-left:-17%;border-radius:50%;background:var(--lv);opacity:.55}
 .ca .bd{position:absolute;top:52%;left:50%;width:58%;height:34%;margin-left:-29%;border-radius:50% 50% 0 0;background:var(--lv);opacity:.55}
 .ca .co,.ca .ct{position:absolute;inset:0;width:100%;height:100%;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
+
+/* pack-opening photobook uses your cover design */
+#opener .book{height:195px}
+#opener .cvf{background:#2A0B4D url(cards/photobook-cover.jpeg) center/cover no-repeat;border-left:0;font-size:0;box-shadow:inset 7px 0 9px -5px rgba(0,0,0,.65),inset -1px 0 0 rgba(255,255,255,.18),0 3px 10px rgba(0,0,0,.45)}
+#opener .rp,#opener .cvb{background:#F2EBFF;box-shadow:0 0 0 3px #3B1F78}
+#opener .slot.nb{position:relative;border:0;background:none}
+#opener .flyc.nb{border:0;padding:0;background:none;border-radius:0}
 </style>
 </head>
 <body>
@@ -337,16 +344,16 @@ function burst(r){
 function slots(n){var h='';for(var i=0;i<n;i++)h+='<div class="slot"></div>';return h;}
 function book(){
   var list=cards.slice();
-  hand.innerHTML='<div class="book" id="bk"><div class="rp">'+slots(5)+'</div><div class="cover" id="cv"><div class="cvf">K-POP<br>PHOTOBOOK</div><div class="cvb">'+slots(5)+'</div></div></div>';
+  hand.innerHTML='<div class="book" id="bk"><div class="rp">'+slots(5)+'</div><div class="cover" id="cv"><div class="cvf"></div><div class="cvb">'+slots(5)+'</div></div></div>';
   msg.textContent='Putting your cards in the photobook...';btns.style.display='none';
   var bk=document.getElementById('bk'),cv=document.getElementById('cv'),sl=[].slice.call(cv.querySelectorAll('.slot')).concat([].slice.call(bk.querySelectorAll('.rp .slot')));
   setTimeout(function(){bk.classList.add('open');cv.classList.add('open');},500);
   var hb=hand.getBoundingClientRect(),sx=hb.left+hb.width/2-20,sy=hb.top+hb.height-70;
   list.forEach(function(d,i){setTimeout(function(){
     var sr=sl[i].getBoundingClientRect(),f=document.createElement('div');
-    f.className='mini flyc';f.style.setProperty('--c',d._r.c);f.style.left=sx+'px';f.style.top=sy+'px';f.textContent=d._n;document.getElementById('opener').appendChild(f);
+    f.className='mini flyc nb';f.style.setProperty('--c',d._r.c);f.style.left=sx+'px';f.style.top=sy+'px';f.innerHTML=CardArt.face(App.BY[d._id]);document.getElementById('opener').appendChild(f);
     void f.offsetWidth;f.style.transform='translate('+(sr.left+sr.width/2-sx-20)+'px,'+(sr.top+sr.height/2-sy-30)+'px) scale(.8)';
-    setTimeout(function(){sl[i].style.setProperty('--c',d._r.c);sl[i].classList.add('full');f.remove();},520);
+    setTimeout(function(){sl[i].style.setProperty('--c',d._r.c);sl[i].innerHTML=CardArt.face(App.BY[d._id]);sl[i].classList.add('full','nb');f.remove();},520);
   },1700+i*280);});
   setTimeout(function(){cv.classList.remove('open');bk.classList.remove('open');msg.textContent='Saved 5 cards to your K-pop photobook';
     fin=true;btns.style.display='flex';btns.innerHTML='<button id="again"></button><button class="alt" id="viewbk">View photobook</button>';document.getElementById('again').onclick=function(){if(App.packs>0)reset();else App.go('games')};document.getElementById('viewbk').onclick=function(){App.go('photobook')};sync();},1700+5*280+900);
