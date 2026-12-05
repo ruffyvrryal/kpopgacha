@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="1125" viewBox="0 0 750 1125">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b37"/><stop offset=".5" stop-color="#124b72"/><stop offset="1" stop-color="#071226"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".25" stop-color="#72d8f2"/><stop offset=".55" stop-color="#e5fcff"/><stop offset=".8" stop-color="#4d9cce"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".02"/><stop offset=".48" stop-color="#bff5ff" stop-opacity=".18"/><stop offset=".56" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+ 
+</defs>
+<g id="03 - RARE DECORATIVE OVERLAYS">
+ <path d="M28 225 L95 158 L162 225 L95 292 Z M588 225 L655 158 L722 225 L655 292 Z" fill="#08243b" fill-opacity=".28" stroke="url(#silver)" stroke-width="3"/>
+ <path d="M28 870 L95 803 L162 870 L95 937 Z M588 870 L655 803 L722 870 L655 937 Z" fill="#08243b" fill-opacity=".24" stroke="url(#silver)" stroke-width="3"/>
+ <path d="M45 310 L45 815 M705 310 L705 815" stroke="#9cecff" stroke-width="2" opacity=".7"/>
+ <path d="M52 180 L120 112 L188 180 M562 180 L630 112 L698 180" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
+ <circle cx="95" cy="565" r="27" fill="none" stroke="#9beaff" stroke-width="2"/><circle cx="655" cy="565" r="27" fill="none" stroke="#9beaff" stroke-width="2"/>
+</g>
+<g id="04 - RARE HEADER">
+ <path d="M35 45 H390 L350 125 H35 Z" fill="#071526" stroke="url(#silver)" stroke-width="3"/>
+ <path d="M48 57 H365 L334 111 H48 Z" fill="#176b98"/>
+ <path d="M76 62 L92 84 L76 106 L60 84 Z" fill="#d8fbff" stroke="#fff" stroke-width="1"/>
+ <text x="112" y="98" font-family="Arial" font-size="36" font-weight="bold" fill="#fff" letter-spacing="3">RARE</text>
+ 
+</g>
+<g id="05 - RARE NAMEPLATE - ADD 3D TEXT MANUALLY">
+ <path d="M42 855 L95 825 H655 L708 855 V1055 L655 1080 H95 L42 1055 Z" fill="#061426" fill-opacity=".82" stroke="url(#silver)" stroke-width="4"/>
+ <path d="M82 884 H668 M82 1030 H668" stroke="#83e8ff" stroke-width="2" opacity=".8"/>
+ <path d="M115 910 H635 M115 1005 H635" stroke="#fff" stroke-width="1" opacity=".4"/>
+</g>
+<g id="06 - SUBTLE RARE GLASS SHEEN">
+ <rect x="27" y="27" width="696" height="1071" rx="29" fill="url(#glass)"/>
+ <path d="M35 290 Q220 175 380 260 T715 230" fill="none" stroke="#fff" stroke-width="16" opacity=".08"/>
+ <path d="M45 735 Q260 625 430 705 T705 670" fill="none" stroke="#a8f4ff" stroke-width="4" opacity=".17"/>
+</g>
+<g id="07 - SILVER OUTER FRAME">
+ <rect x="18" y="18" width="714" height="1089" rx="34" fill="none" stroke="url(#silver)" stroke-width="10"/>
+ <rect x="31" y="31" width="688" height="1063" rx="26" fill="none" stroke="#fff" stroke-width="1.5" opacity=".55"/>
+</g>
+</svg>

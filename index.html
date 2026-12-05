@@ -107,6 +107,15 @@ body{background:transparent}
 .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px}.cimg~span{display:none}.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px}
 .cb{background:url(cards/card-back.webp) center/cover!important;font-size:0!important;color:transparent!important}
 #photobook #gt{flex-wrap:wrap;justify-content:center;gap:6px;max-width:380px}#photobook #gt button.chip{height:32px;padding:0 10px;font-size:12px}
+
+/* card templates */
+#opener .cfront.nb,#photobook .fr.nb{border:0;padding:0;background:none;border-radius:3.2%/2.1%}
+.ca{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;border-radius:3.2%/2.1%;overflow:hidden}
+.ca .ph{position:absolute;overflow:hidden;background:linear-gradient(160deg,#4B2A8A,#1B1030)}
+.ca .ph .cimg{border-radius:0}
+.ca .hd{position:absolute;top:16%;left:50%;width:34%;aspect-ratio:1;margin-left:-17%;border-radius:50%;background:var(--lv);opacity:.55}
+.ca .bd{position:absolute;top:52%;left:50%;width:58%;height:34%;margin-left:-29%;border-radius:50% 50% 0 0;background:var(--lv);opacity:.55}
+.ca .co,.ca .ct{position:absolute;inset:0;width:100%;height:100%;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
 </style>
 </head>
 <body>
@@ -177,7 +186,7 @@ body{background:transparent}
 </section>
 </div>
 <nav id="nav" aria-label="Main"><button data-v="opener"><span>🎴</span>Packs</button><button data-v="games"><span>🎮</span>Minigames</button><button data-v="photobook"><span>📖</span>Photobook</button></nav>
-</div><script src="cards.js"></script>
+</div><script src="cards.js"></script><script src="cardart.js"></script>
 <script>
 var App={user:null,packs:0,col:{},
 LIST:[],BY:{},GRP:[],TOT:{},
@@ -290,7 +299,7 @@ function mk(i){
   var id=App.draw(),c=App.BY[id],r=R[App.rar(id)],nm=App.name(id),rot=(Math.random()*4-2).toFixed(1);
   var d=document.createElement('div');d.className='card';d.style.zIndex=20-i;d.style.opacity=0;d.style.transform='translateY(140px)';
   d._r=r;d._n=nm;d._id=id;d._b='translateY('+(-i*2)+'px) rotate('+rot+'deg)';
-  d.innerHTML='<div class="tilt"><div class="flip"><div class="cf cb">K</div><div class="cf cfront '+r.t.replace('common','')+'" style="--c:'+r.c+'">'+'<i></i><u></u>'+(c.img?'<img class="cimg" src="'+c.img+'" alt="" onerror="this.remove()">':'')+(r.t!='common'?'<div class="holo"></div>':'')+'<span>'+nm+'<br>'+r.n+'</span></div></div></div>';
+  d.innerHTML='<div class="tilt"><div class="flip"><div class="cf cb">K</div><div class="cf cfront nb '+r.t.replace('common','')+'" style="--c:'+r.c+'">'+CardArt.face(c,r.t!='common')+'</div></div></div>';
   pile.appendChild(d);
   setTimeout(function(){d.style.opacity=1;d.style.transform=d._b;},100+i*70);
   return d;
@@ -371,7 +380,7 @@ function buildBook(){
   if(!P)pages.push('<div class="pgh" style="margin-top:110px">No cards yet</div>');
   pages.push('<div class="pgh" style="margin-top:110px">To be continued</div>');
   seq=['COVER'].concat(pages);S=Math.ceil(seq.length/2);
-  Book3D.build(seq.map(function(x,i){return i==0?{cover:1}:(pinfo[i-1]?{g:pinfo[i-1].g,n:i,cs:pinfo[i-1].cs.map(function(c){return{id:c.id,own:own(c),c:RAR[ri(c)].c,lg:c.r==='legendary',no:c._no,img:c.img}})}:{text:String(x).replace(/<[^>]+>/g,'')});}));sh=[];p=0;
+  Book3D.build(seq.map(function(x,i){return i==0?{cover:1}:(pinfo[i-1]?{g:pinfo[i-1].g,n:i,cs:pinfo[i-1].cs.map(function(c){return{id:c.id,own:own(c),c:RAR[ri(c)].c,lg:c.r==='legendary',no:c._no,img:c.img,r:c.r,m:c.m,g:c.g}})}:{text:String(x).replace(/<[^>]+>/g,'')});}));sh=[];p=0;
   var gt=document.getElementById('gt');gt.innerHTML='';App.GRP.forEach(function(g,i){var b=document.createElement('button');b.className='chip alt';b.textContent=g;b.onclick=function(){jump(i);};gt.appendChild(b);});}
 function setZ(){sh.forEach(function(e,i){e.style.zIndex=i<p?i:S-i;});}
 function render(){
@@ -395,7 +404,7 @@ function off(){var s=from.getBoundingClientRect(),t=bx.getBoundingClientRect();r
 function view(id,el){
   var c=App.BY[id],r=RAR[ri(c)],gp={n:c.g},nm=c.m,n=id,cp=App.col[id].q,hl=ri(c)>0?'<div class="holo"></div>':'';from=el;
   ov=document.createElement('div');ov.className='ov';
-  ov.innerHTML='<div class="vcol"><div class="box" id="bx"><div class="c3d" id="c3" style="--c:'+r.c+'"><div class="cf2 fr"><i></i><u></u>'+(c.img?'<img class="cimg" src="'+c.img+'" alt="" onerror="this.remove()">':'')+hl+'<span>'+nm+'<br>'+r.n+'</span></div><div class="cf2 bk"><h3>'+nm+'</h3>Group: '+gp.n+'<br>Rarity: '+r.n+'<br>Card No. '+c._no+' / '+App.TOT[c.g]+'<br>Copies owned: '+cp+'<br>First pulled: '+App.date(n)+'</div><div class="eg el"></div><div class="eg er"></div><div class="eg et"></div><div class="eg eb"></div></div></div><div class="info"><b>'+nm+'</b><br>'+gp.n+' &middot; '+r.n+' &middot; No. '+c._no+' / '+App.TOT[c.g]+'<br>Copies '+cp+' &middot; First pulled '+App.date(n)+'</div><div class="nav"><button class="alt" id="vf">Flip</button><button id="vc">Close</button></div><p>Drag to spin 360 degrees. Pinch or scroll to zoom.</p></div>';
+  ov.innerHTML='<div class="vcol"><div class="box" id="bx"><div class="c3d" id="c3" style="--c:'+r.c+'"><div class="cf2 fr nb">'+CardArt.face(c,ri(c)>0)+'</div><div class="cf2 bk"><h3>'+nm+'</h3>Group: '+gp.n+'<br>Rarity: '+r.n+'<br>Card No. '+c._no+' / '+App.TOT[c.g]+'<br>Copies owned: '+cp+'<br>First pulled: '+App.date(n)+'</div><div class="eg el"></div><div class="eg er"></div><div class="eg et"></div><div class="eg eb"></div></div></div><div class="info"><b>'+nm+'</b><br>'+gp.n+' &middot; '+r.n+' &middot; No. '+c._no+' / '+App.TOT[c.g]+'<br>Copies '+cp+' &middot; First pulled '+App.date(n)+'</div><div class="nav"><button class="alt" id="vf">Flip</button><button id="vc">Close</button></div><p>Drag to spin 360 degrees. Pinch or scroll to zoom.</p></div>';
   document.getElementById('photobook').appendChild(ov);c3=document.getElementById('c3');bx=document.getElementById('bx');
   var o=off();bx.style.transform='translate('+o.x+'px,'+o.y+'px) scale('+o.k+')';cry=-200;crx=0;zm=1;cvy=cvx=0;ap();
   requestAnimationFrame(function(){requestAnimationFrame(function(){
