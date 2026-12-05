@@ -2,7 +2,7 @@
 (function(){
 var el=document.getElementById('pack');if(!el||!window.THREE){return}
 var T=THREE,r=new T.WebGLRenderer({antialias:true,alpha:true});
-r.setPixelRatio(Math.min(devicePixelRatio||1,2));el.appendChild(r.domElement);
+r.outputEncoding=T.sRGBEncoding;r.setPixelRatio(Math.min(devicePixelRatio||1,2));el.appendChild(r.domElement);
 var sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,9);
 var W=2,H=2.9,D=.34,TH=.34,L=new T.TextureLoader();
 function tex(u){var t=L.load(u);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t}
