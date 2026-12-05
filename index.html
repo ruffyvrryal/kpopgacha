@@ -189,13 +189,13 @@ name:function(id){return this.BY[id].m},
 draw:function(){var r=Math.random()*100,t=r<70?'common':(r<95?'rare':'legendary'),pool=this.LIST.filter(function(c){return c.r===t});if(!pool.length)pool=this.LIST;return pool[Math.floor(Math.random()*pool.length)].id},
 get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
 set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
-save:function(){if(this.user)this.set('kpop:data:'+this.user,{packs:this.packs,col:this.col})},
+save:function(){if(this.user){this.set('kpop:data:'+this.user,{packs:this.packs,col:this.col});window.Cloud&&Cloud.save({packs:this.packs,col:this.col})}},
 add:function(){this.packs++;this.save();this.render()},
 use:function(){if(this.packs<1)return false;this.packs--;this.save();this.render();return true},
 gain:function(ids){var t=Date.now(),c=this.col;ids.forEach(function(n){if(c[n])c[n].q++;else c[n]={q:1,f:t}});this.save()},
 date:function(n){return new Date(this.col[n].f).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})},
 render:function(){document.getElementById('bpc').textContent=this.packs},
-login:function(email){this.user=email;this.set('kpop:session',email);var d=this.get('kpop:data:'+email)||{};this.packs=d.packs||0;this.col=d.col||{};
+login:function(email){this.user=email;this.set('kpop:session',email);var d=(window.Cloud&&Cloud.on&&this.cloudData)||this.get('kpop:data:'+email)||{};this.packs=d.packs||0;this.col=d.col||{};if(window.Cloud&&Cloud.on)this.save();
  document.getElementById('auth').hidden=true;document.getElementById('shell').hidden=false;document.getElementById('who').textContent=email;this.go('opener')},
 go:function(v){['opener','games','photobook'].forEach(function(s){document.getElementById(s).hidden=s!==v});
  [].forEach.call(document.querySelectorAll('#nav button'),function(x){x.classList.toggle('on',x.dataset.v===v)});
@@ -258,7 +258,7 @@ function pick(b){if(done)return;done=true;stop();var q=qs[qi],ok=b&&b.textConten
   setTimeout(function(){qi++;if(qi<5)ask();else if(sc>=4)end(true,'You win!',sc+' of 5 correct.');else end(false,'Not this time',sc+' of 5 correct. You need 4 to win.')},1100)}
 
 window.Games={hub:function(){show("hub")}};})();</script>
-<script src="three.min.js"></script><script src="pack3d.js"></script><script src="book3d.js"></script>
+<script src="supabase.js"></script><script src="supabase-config.js"></script><script src="cloud.js"></script><script src="three.min.js"></script><script src="pack3d.js"></script><script src="book3d.js"></script>
 <script>(function(){var fin=false;
 var R=[{n:'COMMON',t:'common',c:'#9AA5B8',w:70},{n:'RARE',t:'rare',c:'#5FB4FF',w:25},{n:'LEGENDARY',t:'legend',c:'#FFD54A',w:5}];
 var NAMES=['Luna','Hana','Mira','Ren','Sora','Yuna','Jin','Kai','Dara'];
@@ -428,6 +428,7 @@ function setMode(m){mode=m;$('tl').classList.toggle('on',m==='login');$('tr2').c
 $('tl').onclick=function(){setMode('login')};$('tr2').onclick=function(){setMode('register')};
 $('af').onsubmit=function(e){e.preventDefault();var em=$('ae').value.trim().toLowerCase(),pw=$('ap').value,er=$('aerr'),ac=App.get('kpop:accounts')||{};er.textContent='';
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Enter a valid email address.';return}
+ if(window.Cloud&&Cloud.on){Cloud.form(mode,em,pw,$('ap2').value,er);return}
  if(mode==='register'){
   if(ac[em]){er.textContent='That email already has an account. Log in instead.';return}
   if(pw.length<6){er.textContent='Use a password with at least 6 characters.';return}
@@ -437,10 +438,10 @@ $('af').onsubmit=function(e){e.preventDefault();var em=$('ae').value.trim().toLo
  else{
   if(!ac[em]){er.textContent='No account with that email. Tap Register to create one.';return}
   hash(ac[em].s+pw).then(function(h){if(h!==ac[em].h){er.textContent='Wrong password.';return}App.login(em)})}};
-$('out').onclick=function(){App.set('kpop:session',null);location.reload()};
+$('out').onclick=function(){App.set('kpop:session',null);(window.Cloud&&Cloud.on?Cloud.out():Promise.resolve()).then(function(){location.reload()})};
 [].forEach.call(document.querySelectorAll('#nav button'),function(x){x.onclick=function(){App.go(x.dataset.v)}});
 var s=App.get('kpop:session'),ac=App.get('kpop:accounts')||{};
-if(s&&ac[s])App.login(s);else $('auth').hidden=false;})();
+if(window.Cloud&&Cloud.on){Cloud.restore().then(function(u){if(u){App.cloudData=u.data;App.login(u.email)}else $('auth').hidden=false})}else if(s&&ac[s])App.login(s);else $('auth').hidden=false;})();
 </script>
 <script>
 (function(){var fx=document.getElementById('fx'),r=Math.random,h='',i,cs=['#FF5FA2aa','#B79CFFaa','#7B4DFFaa','#38c8ff88','#ffe94d77'];
