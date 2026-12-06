@@ -2,9 +2,9 @@
 //  CARD LIST  -  this is the ONLY file you edit to add cards.
 //
 //  To add a card:
-//   1. Put the image in the  cards  folder (1200 x 1800 px, png or PNG).
+//   1. Put the image in the  cards  folder (1200 x 1800 px, WebP or PNG).
 //   2. Add one line below, like this:
-//        {id:'ive-yujin-03', g:'IVE', m:'Yujin', r:'rare', img:'cards/ive-yujin-03.png'},
+//        {id:'ive-yujin-03', g:'IVE', m:'Yujin', r:'rare', img:'cards/ive-yujin-03.webp'},
 //   3. Upload cards.js and the new image to Vercel again.
 //
 //  id   = a unique name for the card. Never reuse or rename an id, because
@@ -13,7 +13,7 @@
 //  m    = member name
 //  r    = 'common', 'rare' or 'legendary'
 //  img  = OPTIONAL. If you leave it out, the photo is found automatically at
-//         cards/<group>/<idol>/<idol>_<group>_<rarity>_<number>.png  (see cards/FILENAMES.txt).
+//         cards/<group>/<idol>/<idol>_<group>_<rarity>_<number>.webp  (see cards/FILENAMES.txt).
 //         Only add img:'...' if a card's photo lives somewhere else.
 //
 //  The cards below are PLACEHOLDERS (no image). Delete them as you add real ones.
@@ -107,8 +107,8 @@ window.CARDS = [
 ];
 
 // ---- Automatic photo paths: just drop photos into the folders, no edits needed. ----
-// Change IMG_EXT to 'png' or 'jpg' if you upload those instead of png.
-window.IMG_EXT = 'png';
+// Change IMG_EXT to 'png' or 'jpg' if you upload those instead of WebP.
+window.IMG_EXT = 'webp';
 (function(){
   function slug(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
   window.CARDS.forEach(function(c){

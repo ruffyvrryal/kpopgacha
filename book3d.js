@@ -32,22 +32,14 @@ function box(w,h,d,x,z,mats){var m=new T.Mesh(new T.BoxGeometry(w,h,d),mats);m.p
 parts.br=box(W+.1,H+.1,.04,W/2,-.03,[sideM,sideM,sideM,sideM,std({map:gTex}),std({map:cvTex})]);
 parts.bl=box(W+.1,H+.1,.04,-W/2,-.03,[sideM,sideM,sideM,sideM,std({map:gTex}),std({map:cvTex})]);
 parts.er=new T.Mesh(new T.BoxGeometry(.03,H-.05,1),std({color:0xE8DEFF}));parts.el=parts.er.clone();grp.add(parts.er,parts.el);
-var HU={t:{value:0},tilt:{value:new T.Vector2()}};
-var HV='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
-var HF='varying vec2 vUv;uniform sampler2D mask;uniform float mir,t;uniform vec2 tilt;void main(){vec2 u=vUv;float m=texture2D(mask,vec2(mir>.5?1.-u.x:u.x,u.y)).g;float h=u.x*1.2+u.y*1.6+t*.1+tilt.x*.9+tilt.y*.6;vec3 rb=.5+.5*cos(6.2831*(h+vec3(0.,.33,.67)));float band=.35+.65*smoothstep(.3,1.,.5+.5*sin(h*12.566));float sp=pow(max(0.,sin(u.x*70.+u.y*90.+t*2.))*max(0.,sin(u.y*80.-u.x*60.+t*1.4)),8.);gl_FragColor=vec4(rb*.55*band+vec3(sp)*.9,m*.6);}';
-function addHolo(g,geo,d,back){if(!d||!d.cs||!d.cs.some(function(k){return k.own}))return null;
-  var c=document.createElement('canvas');c.width=TW;c.height=TH;var x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,TW,TH);x.fillStyle='#fff';
-  d.cs.forEach(function(k,i){if(!k.own)return;var p=slotXY(i);rr(x,p[0],p[1],SW,SH,8);x.fill()});
-  var tx=new T.CanvasTexture(c),mat=new T.ShaderMaterial({uniforms:{mask:{value:tx},mir:{value:back?1:0},t:HU.t,tilt:HU.tilt},vertexShader:HV,fragmentShader:HF,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:back?T.BackSide:T.FrontSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-  var m=new T.Mesh(geo,mat);m.renderOrder=2;g.add(m);return m}
-function clear(){sheets.forEach(function(s){(s.hs||[]).forEach(function(h){if(h){h.material.uniforms.mask.value.dispose();h.material.dispose()}});grp.remove(s.g);s.bm.material.map.dispose();s.geo.dispose()});sheets=[]}
+function clear(){sheets.forEach(function(s){grp.remove(s.g);s.bm.material.map.dispose();s.geo.dispose()});sheets=[]}
 B.build=function(ds){clear();S=Math.ceil(ds.length/2);page=0;
   for(var i=0;i<S;i++){var geo=new T.PlaneGeometry(W,H,N,1);geo.translate(W/2,0,0);var f=ds[2*i],b=ds[2*i+1],bo=face(b,'b'),fm,g=new T.Group();
     if(f&&f.cover){fm=new T.Mesh(geo,new T.MeshPhysicalMaterial({map:cvTex,roughness:.35,metalness:.1,iridescence:.7,iridescenceIOR:1.7,clearcoat:.6}));fm.userData.cover=1}
     else{fm=new T.Mesh(geo,std({map:face(f,'f').tex}))}
     bo.tex.wrapS=T.RepeatWrapping;bo.tex.repeat.x=-1;bo.tex.offset.x=1;
     var bm=new T.Mesh(geo,std({map:bo.tex,side:T.BackSide}));bm.userData.face='b';fm.userData.face='f';bm.userData.d=b;fm.userData.d=f;
-    g.add(fm,bm);var hs=[addHolo(g,geo,f,0),addHolo(g,geo,b,1)];grp.add(g);sheets.push({hs:hs,g:g,fm:fm,bm:bm,geo:geo,pr:0,tg:0,i:i,dirty:true})}
+    g.add(fm,bm);grp.add(g);sheets.push({g:g,fm:fm,bm:bm,geo:geo,pr:0,tg:0,i:i,dirty:true})}
   var dz=S*TK+.02;parts.er.scale.z=parts.el.scale.z=dz;parts.er.position.set(W+.015,0,.01+dz/2);parts.el.position.set(-W-.015,0,.01+dz/2);B.setPage(0,S,1)};
 B.setPage=function(p,n,now){page=p;sheets.forEach(function(s){s.tg=s.i<p?1:0;if(now)s.pr=s.tg;s.dirty=true});sxT=p==0?-W/2:(p==n?W/2:0);if(now)sx=sxT;
   parts.bl.visible=parts.el.visible=p>0;parts.br.visible=parts.er.visible=p<n};
@@ -61,7 +53,7 @@ function frame(now){requestAnimationFrame(frame);var dt=Math.min((now-last)/1000
   else if(!drag&&(Math.abs(vy)>.02||Math.abs(vx)>.02)){ry+=vy;rx=Math.max(-40,Math.min(40,rx+vx));vy*=.95;vx*=.9}
   sheets.forEach(function(s){if(s.pr!=s.tg){var d=s.tg-s.pr,st=dt/.9;s.pr=Math.abs(d)<=st?s.tg:s.pr+Math.sign(d)*st;s.dirty=true}if(s.dirty){bend(s);s.dirty=false}});
   sx+=(sxT-sx)*Math.min(1,dt*6);grp.position.x=sx;
-  grp.rotation.set((rx+hx)*D*-1,(ry+hy)*D,0);glint.position.set(Math.sin(now/800)*2.5,Math.cos(now/1000)*1.5,3);HU.t.value=now/1000;HU.tilt.value.set((ry+hy)/90,(rx+hx)/60);R.render(sc,cam)}
+  grp.rotation.set((rx+hx)*D*-1,(ry+hy)*D,0);glint.position.set(Math.sin(now/800)*2.5,Math.cos(now/1000)*1.5,3);R.render(sc,cam)}
 requestAnimationFrame(frame);
 function front(){var a=((ry%360)+360)%360;return a<80||a>280}
 function pick(e){var b=R.domElement.getBoundingClientRect();m2.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height*2-1));rc.setFromCamera(m2,cam);
