@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="750" height="1125" viewBox="0 0 750 1125">
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b37"/><stop offset=".5" stop-color="#124b72"/><stop offset="1" stop-color="#071226"/></linearGradient>
- <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".25" stop-color="#72d8f2"/><stop offset=".55" stop-color="#e5fcff"/><stop offset=".8" stop-color="#4d9cce"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
- <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".02"/><stop offset=".48" stop-color="#bff5ff" stop-opacity=".18"/><stop offset=".56" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
- 
-</defs>
-<g id="01 - BACKGROUND"><rect width="750" height="1125" fill="#050d1b"/><rect x="18" y="18" width="714" height="1089" rx="34" fill="url(#bg)"/></g>
-</svg>
