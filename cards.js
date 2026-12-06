@@ -12,7 +12,9 @@
 //  g    = group name (must match the group names in GROUPS below)
 //  m    = member name
 //  r    = 'common', 'rare' or 'legendary'
-//  img  = image path. Leave it out and the card shows a placeholder with the name.
+//  img  = OPTIONAL. If you leave it out, the photo is found automatically at
+//         cards/<group>/<idol>/<idol>_<group>_<rarity>_<number>.webp  (see cards/FILENAMES.txt).
+//         Only add img:'...' if a card's photo lives somewhere else.
 //
 //  The cards below are PLACEHOLDERS (no image). Delete them as you add real ones.
 // =====================================================================
@@ -103,3 +105,16 @@ window.CARDS = [
   {id:'itzy-chaeryeong-01', g:'ITZY', m:'Chaeryeong', r:'common'},
   {id:'itzy-yuna-01', g:'ITZY', m:'Yuna', r:'common'},
 ];
+
+// ---- Automatic photo paths: just drop photos into the folders, no edits needed. ----
+// Change IMG_EXT to 'png' or 'jpg' if you upload those instead of WebP.
+window.IMG_EXT = 'webp';
+(function(){
+  function slug(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+  window.CARDS.forEach(function(c){
+    if(c.img!==undefined)return;
+    var n=(String(c.id).match(/-(\d+)$/)||[])[1];if(!n)return;
+    var g=slug(c.g),m=slug(c.m);
+    c.img='cards/'+g+'/'+m+'/'+m+'_'+g+'_'+c.r+'_'+n+'.'+window.IMG_EXT;
+  });
+})();
