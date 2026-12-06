@@ -32,3 +32,15 @@ Every card is drawn from your SVG templates in `cards/frames/`: `<rarity>-under.
 Existing browser-only accounts: the first time someone logs in with the same email on Supabase, their local progress on that browser uploads automatically.
 
 Known limits: saves are last-write-wins if one account plays on two devices at once, and packs are still awarded by the browser, so a tech-savvy player could edit their own pack count. Fixing that needs server-side game logic (Supabase functions) later.
+
+## Adding card photos (no code needed)
+Every idol has a folder: `cards/<group>/<idol>/`  (e.g. `cards/ive/yujin/`).
+Upload the photo there named `idol_group_rarity_number.webp`, e.g. `yujin_ive_common_01.webp`.
+The full list of expected names is in `cards/FILENAMES.txt`.
+- Use lowercase. Rarity is common, rare or legendary, and the number matches the card id (ive-yujin-02 is legendary -> `yujin_ive_legendary_02.webp`).
+- Using PNG or JPG? Change `IMG_EXT` at the bottom of `cards.js`.
+- A card with no photo shows a placeholder until you upload one.
+- A new extra card (e.g. a 3rd Yujin) needs one new line in `cards.js` (rarity), then its photo.
+
+## Duplicates
+A card has one photobook slot. Getting it again only raises its copies count. The pack reveal marks each card NEW or DUPLICATE.

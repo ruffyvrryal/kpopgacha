@@ -295,7 +295,7 @@ function open(){
 }
 function build(){
   stage.style.display='none';hand.style.display='flex';hand.innerHTML='<div class="pile" id="pile"></div>';
-  pile=document.getElementById('pile');cards=[];idx=0;sw=null;
+  pile=document.getElementById('pile');cards=[];idx=0;sw=null;window.__seen={};
   for(var i=0;i<5;i++){cards.push(mk(i));}App.gain(cards.map(function(c){return c._id}));
   msg.textContent='5 cards. Tap the top card to flip it';
   btns.style.display='flex';btns.innerHTML='<button class="alt" id="skip">Skip to photobook</button>';
@@ -304,10 +304,10 @@ function build(){
 }
 function isOpen(d){return d.querySelector('.flip').classList.contains('open');}
 function mk(i){
-  var id=App.draw(),c=App.BY[id],r=R[App.rar(id)],nm=App.name(id),rot=(Math.random()*4-2).toFixed(1);
+  var id=App.draw(),dup=!!(App.col[id]||window.__seen[id]),_s=(window.__seen[id]=1),c=App.BY[id],r=R[App.rar(id)],nm=App.name(id),rot=(Math.random()*4-2).toFixed(1);
   var d=document.createElement('div');d.className='card';d.style.zIndex=20-i;d.style.opacity=0;d.style.transform='translateY(140px)';
   d._r=r;d._n=nm;d._id=id;d._b='translateY('+(-i*2)+'px) rotate('+rot+'deg)';
-  d.innerHTML='<div class="tilt"><div class="flip"><div class="cf cb">K</div><div class="cf cfront nb '+r.t.replace('common','')+'" style="--c:'+r.c+'">'+CardArt.face(c,r.t!='common')+'</div></div></div>';
+  d.innerHTML='<div class="tilt"><div class="flip"><div class="cf cb">K</div><div class="cf cfront nb '+r.t.replace('common','')+'" style="--c:'+r.c+'">'+CardArt.face(c,r.t!='common')+'<b class="tg '+(dup?'dup':'new')+'">'+(dup?'DUPLICATE':'NEW')+'</b></div></div></div>';
   pile.appendChild(d);
   setTimeout(function(){d.style.opacity=1;d.style.transform=d._b;},100+i*70);
   return d;
