@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="2048" viewBox="0 0 240 2048"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10052c"/><stop offset=".48" stop-color="#30004f"/><stop offset=".78" stop-color="#12052e"/><stop offset="1" stop-color="#4b075c"/></linearGradient>
+<linearGradient id="wave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff39c8" stop-opacity=".9"/><stop offset=".45" stop-color="#9c35ff" stop-opacity=".65"/><stop offset="1" stop-color="#ff61dc" stop-opacity=".12"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9cff"/><stop offset=".5" stop-color="#8c32ff"/><stop offset="1" stop-color="#ff2abf"/></linearGradient>
+<linearGradient id="edgeh" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff9cff"/><stop offset=".5" stop-color="#8c32ff"/><stop offset="1" stop-color="#ff2abf"/></linearGradient>
+<linearGradient id="glowv" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff4fd0" stop-opacity=".55"/><stop offset=".16" stop-color="#b13cff" stop-opacity=".18"/><stop offset=".84" stop-color="#b13cff" stop-opacity=".18"/><stop offset="1" stop-color="#ff4fd0" stop-opacity=".55"/></linearGradient>
+<linearGradient id="glowh" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff4fd0" stop-opacity=".55"/><stop offset=".2" stop-color="#b13cff" stop-opacity=".18"/><stop offset=".8" stop-color="#b13cff" stop-opacity=".18"/><stop offset="1" stop-color="#ff4fd0" stop-opacity=".55"/></linearGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.6" fill="#ff64e5" opacity=".75"/></pattern>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="240" height="2048" fill="url(#bg)"/>
+<path d="M-60 120 C60 40 120 200 300 90 L300 300 C150 420 70 240 -60 360Z" fill="url(#wave)"/>
+<path d="M-60 1020 C70 780 150 1180 300 900 L300 1120 C170 1420 60 1000 -60 1260Z" fill="url(#wave)" opacity=".7"/>
+<path d="M-60 1560 C70 1380 160 1760 300 1500 L300 1700 C180 1990 60 1560 -60 1860Z" fill="url(#wave)"/>
+<path d="M-20 230 C70 130 150 290 260 190" fill="none" stroke="#ff73e8" stroke-width="5" opacity=".85"/>
+<path d="M-20 1300 C60 1130 160 1420 260 1230" fill="none" stroke="#c75cff" stroke-width="4" opacity=".7"/>
+<path d="M-20 1790 C70 1640 150 1900 260 1710" fill="none" stroke="#fa43d4" stroke-width="5" opacity=".85"/>
+<rect width="240" height="2048" fill="url(#glowv)"/>
+<rect x="16" y="16" width="208" height="2016" fill="none" stroke="url(#edge)" stroke-width="3" opacity=".8"/>
+<rect x="34" y="330" width="90" height="150" fill="url(#dots)" opacity=".85"/>
+<rect x="118" y="1800" width="90" height="190" fill="url(#dots)" opacity=".85"/>
+<g transform="translate(120 120) scale(0.9)"><path d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z" fill="#ffc2ff" filter="url(#gl)" opacity=".7"/><path d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z" fill="#ffc2ff"/></g><g transform="translate(60 640) scale(0.45)"><path d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z" fill="#ffc2ff" filter="url(#gl)" opacity=".7"/><path d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z" fill="#ffc2ff"/></g><g transform="translate(180 1620) scale(0.6)"><path d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z" fill="#ffc2ff" filter="url(#gl)" opacity=".7"/><path d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z" fill="#ffc2ff"/></g><g transform="translate(70 1960) scale(0.4)"><path d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z" fill="#ffc2ff" filter="url(#gl)" opacity=".7"/><path d="M0 -40 L9 -9 L40 0 L9 9 L0 40 L-9 9 L-40 0 L-9 -9Z" fill="#ffc2ff"/></g>
+<g fill="#d8a4ff" opacity=".8"><circle cx="190" cy="520" r="3"/><circle cx="50" cy="860" r="2.4"/><circle cx="195" cy="1050" r="3"/><circle cx="50" cy="1480" r="2.4"/><circle cx="170" cy="400" r="2"/></g>
+<text x="120" y="1150" transform="rotate(90 120 1150)" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="bold" font-size="76" fill="#ffd9ff" letter-spacing="4" style="paint-order:stroke" stroke="#ff39c8" stroke-opacity=".35" stroke-width="6">KPOP PACKS</text>
+</svg>

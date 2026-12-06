@@ -10,10 +10,17 @@ var tf=tex('cards/pack-front.jpeg'),tb=tex('cards/pack-back.jpeg');
 var tt=tf.clone();tt.needsUpdate=true;tt.repeat.set(1,TH/H);tt.offset.set(0,1-TH/H);
 tf.repeat.set(1,(H-TH)/H);tf.offset.set(0,0);var tbt=tb.clone();tbt.needsUpdate=true;tbt.repeat.set(1,TH/H);tbt.offset.set(0,1-TH/H);tb.repeat.set(1,(H-TH)/H);tb.offset.set(0,0);
 function M(o){return new T.MeshStandardMaterial(Object.assign({roughness:.32,metalness:.35},o))}
-var side=M({color:0x4B1F8F}),foil=M({color:0x3B1C8F});
+// Side faces use the designed KPOP PACKS art (cards/pack/). Each side strip is one tall texture:
+// the lower part wraps the body, the top slice wraps the tear-off strip, so the art runs across the fold.
+function strip(u,top){var t=tex(u);if(top){t.repeat.set(1,TH/H);t.offset.set(0,1-TH/H)}else{t.repeat.set(1,(H-TH)/H);t.offset.set(0,0)}return t}
+var sideLb=M({map:strip('cards/pack/side-left.png',false)}),sideLt=M({map:strip('cards/pack/side-left.png',true)});
+var sideRb=M({map:strip('cards/pack/side-right.png',false)}),sideRt=M({map:strip('cards/pack/side-right.png',true)});
+var capT=M({map:tex('cards/pack/cap.png')}),capB=M({map:tex('cards/pack/cap.png')});
+var inner=M({color:0x3B1C8F});
 var g=new T.Group();sc.add(g);
-var body=new T.Mesh(new T.BoxGeometry(W,H-TH,D),[side,side,side,side,M({map:tf}),M({map:tb})]);body.position.y=-TH/2;g.add(body);
-var top=new T.Mesh(new T.BoxGeometry(W,TH,D),[side,side,foil,side,M({map:tt}),M({map:tbt})]);top.position.y=(H-TH)/2+0;top.geometry.translate(0,0,0);g.add(top);
+// BoxGeometry faces: +x (right), -x (left), +y (top), -y (bottom), +z (front), -z (back)
+var body=new T.Mesh(new T.BoxGeometry(W,H-TH,D),[sideRb,sideLb,inner,capB,M({map:tf}),M({map:tb})]);body.position.y=-TH/2;g.add(body);
+var top=new T.Mesh(new T.BoxGeometry(W,TH,D),[sideRt,sideLt,capT,inner,M({map:tt}),M({map:tbt})]);top.position.y=(H-TH)/2+0;top.geometry.translate(0,0,0);g.add(top);
 // back texture on top strip: show matching slice
 sc.add(new T.AmbientLight(0xffffff,.55));
 var key=new T.DirectionalLight(0xffffff,.9);key.position.set(2,3,5);sc.add(key);

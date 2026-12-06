@@ -123,6 +123,18 @@ body{background:transparent}
 #opener .rp,#opener .cvb{background:#F2EBFF;box-shadow:0 0 0 3px #3B1F78}
 #opener .slot.nb{position:relative;border:0;background:none}
 #opener .flyc.nb{border:0;padding:0;background:none;border-radius:0}
+
+/* New game confirmation */
+#bar{gap:6px!important}#bar .pill{padding:6px 10px;font-size:13px}#bar button#ng,#bar button#out{white-space:nowrap;padding:0 9px;font-size:11.5px}
+.ngv{position:fixed;inset:0;background:rgba(15,8,30,.88);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
+.ngv.show{display:flex}
+.ngd{background:linear-gradient(160deg,#2a1558,#1B1030);border:1.5px solid #FF5FA2;border-radius:22px;padding:24px;max-width:340px;width:100%;text-align:center;box-shadow:0 0 60px #FF5FA244,0 8px 32px #0008,inset 0 1px 0 #ffffff55}
+.ngd h2{font-size:22px;margin:0 0 10px;color:#fff}
+.ngd p{color:#d9ccff;line-height:1.5;margin:0}
+.ngd .ngr{display:grid;gap:10px;margin-top:18px}
+.ngd button{font:inherit;font-weight:700;font-size:15px;min-height:46px;border-radius:23px;cursor:pointer;border:1.5px solid #FF5FA2}
+#ngy{background:linear-gradient(180deg,#e0407c,#b01e56);color:#fff}
+#ngn{background:none;color:#ffd1e6}
 </style>
 </head>
 <body>
@@ -137,7 +149,8 @@ body{background:transparent}
 <p class="err" id="aerr" role="alert"></p>
 <button type="submit" id="asb">Log in</button>
 </form></div></section><div id="shell" hidden>
-<div id="bar"><div class="pill">Packs: <span id="bpc">0</span></div><div id="who"></div><button id="out">Log out</button></div>
+<div id="bar"><div class="pill">Packs: <span id="bpc">0</span></div><div id="who"></div><button id="ng">New game</button><button id="out">Log out</button></div>
+<div class="ngv" id="ngov"><div class="ngd" role="dialog" aria-modal="true" aria-labelledby="ngt"><h2 id="ngt">Start a new game?</h2><p>This erases <b>all</b> your progress: every card in your photobook and all your packs. This can’t be undone.</p><div class="ngr"><button id="ngy">Yes, reset everything</button><button id="ngn">Cancel</button></div></div></div>
 <div id="views">
 <section id="games" hidden>
 <main>
@@ -370,7 +383,7 @@ function sync(){if(busy&&!fin)return;var ok=App.packs>0;
  var g=document.getElementById('go');if(g){g.disabled=!ok;g.style.opacity=ok?'':'.4'}
  msg.textContent=ok?'Drag the pack to spin it, then tear it open':'No packs yet. Win a minigame to earn one.'}
 var _r=reset;reset=function(){fin=false;_r();sync()};
-window.Opener={sync:sync};sync();})();</script>
+window.Opener={sync:sync,reset:function(){fin=false;busy=false;reset();sync()}};sync();})();</script>
 <script>(function(){
 var S=4,p=0,sh=[],P=0,seq=[],pinfo=[],gsec=[],book=document.getElementById('book');
 var RAR=[{n:'COMMON',c:'#9AA5B8'},{n:'RARE',c:'#5FB4FF'},{n:'LEGENDARY',c:'#FFD54A'}];
@@ -455,6 +468,12 @@ $('af').onsubmit=function(e){e.preventDefault();var em=$('ae').value.trim().toLo
  else{
   if(!ac[em]){er.textContent='No account with that email. Tap Register to create one.';return}
   hash(ac[em].s+pw).then(function(h){if(h!==ac[em].h){er.textContent='Wrong password.';return}App.login(em)})}};
+(function(){var ov=$('ngov');function close(){ov.classList.remove('show')}
+$('ng').onclick=function(){ov.classList.add('show');$('ngn').focus()};
+$('ngn').onclick=close;
+ov.onclick=function(e){if(e.target===ov)close()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('show'))close()});
+$('ngy').onclick=function(){close();App.packs=0;App.col={};App.save();Opener.reset();App.go('opener')}})();
 $('out').onclick=function(){App.set('kpop:session',null);(window.Cloud&&Cloud.on?Cloud.out():Promise.resolve()).then(function(){location.reload()})};
 [].forEach.call(document.querySelectorAll('#nav button'),function(x){x.onclick=function(){App.go(x.dataset.v)}});
 var s=App.get('kpop:session'),ac=App.get('kpop:accounts')||{};
