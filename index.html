@@ -193,7 +193,7 @@ body{background:transparent}
 </section>
 </div>
 <nav id="nav" aria-label="Main"><button data-v="opener"><span>🎴</span>Packs</button><button data-v="games"><span>🎮</span>Minigames</button><button data-v="photobook"><span>📖</span>Photobook</button></nav>
-</div><script src="cards.js"></script><script src="cardart.js"></script>
+</div><script src="supabase-config.js"></script><script src="cards.js"></script><script src="cardart.js"></script>
 <script>
 var App={user:null,packs:0,col:{},
 LIST:[],BY:{},GRP:[],TOT:{},
@@ -275,7 +275,7 @@ function pick(b){if(done)return;done=true;stop();var q=qs[qi],ok=b&&b.textConten
   setTimeout(function(){qi++;if(qi<5)ask();else if(sc>=4)end(true,'You win!',sc+' of 5 correct.');else end(false,'Not this time',sc+' of 5 correct. You need 4 to win.')},1100)}
 
 window.Games={hub:function(){show("hub")}};})();</script>
-<script src="supabase.js"></script><script src="supabase-config.js"></script><script src="cloud.js"></script><script src="three.min.js"></script><script src="pack3d.js"></script><script src="book3d.js"></script>
+<script src="supabase.js"></script><script src="cloud.js"></script><script src="three.min.js"></script><script src="pack3d.js"></script><script src="book3d.js"></script>
 <script>(function(){var fin=false;
 var R=[{n:'COMMON',t:'common',c:'#9AA5B8',w:70},{n:'RARE',t:'rare',c:'#5FB4FF',w:25},{n:'LEGENDARY',t:'legend',c:'#FFD54A',w:5}];
 var NAMES=['Luna','Hana','Mira','Ren','Sora','Yuna','Jin','Kai','Dara'];

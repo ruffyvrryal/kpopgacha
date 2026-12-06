@@ -44,3 +44,9 @@ The full list of expected names is in `cards/FILENAMES.txt`.
 
 ## Duplicates
 A card has one photobook slot. Getting it again only raises its copies count. The pack reveal marks each card NEW or DUPLICATE.
+
+## Card photos in Supabase Storage (no GitHub size limit)
+1. Supabase > SQL Editor > run `supabase-storage.sql` (or Storage > New bucket > name `cards` > Public ON).
+2. Storage > cards > Upload folder: drag in the idol folders (`ive`, `blackpink`, ...) so the bucket looks like `ive/yujin/yujin_ive_common_01.webp`.
+3. Nothing else: when `SUPABASE_URL` is set in `supabase-config.js`, the site loads photos from the bucket automatically.
+To use the local `cards/` folder instead, add `window.CARD_PHOTOS = 'local';` to `supabase-config.js`.

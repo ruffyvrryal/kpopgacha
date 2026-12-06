@@ -46,7 +46,7 @@ function face(c,holo){
 var imgs={};
 function load(src,cb){var i=imgs[src];
  if(i){if(i.complete&&i.naturalWidth)return i;if(!i.bad&&cb)i._q.push(cb);return null}
- i=new Image();i._q=cb?[cb]:[];i.onload=function(){var q=i._q;i._q=[];q.forEach(function(f){f()})};i.onerror=function(){i.bad=1;var q=i._q;i._q=[];q.forEach(function(f){f()})};i.src=src;imgs[src]=i;
+ i=new Image();i._q=cb?[cb]:[];i.crossOrigin='anonymous';i.onload=function(){var q=i._q;i._q=[];q.forEach(function(f){f()})};i.onerror=function(){i.bad=1;var q=i._q;i._q=[];q.forEach(function(f){f()})};i.src=src;imgs[src]=i;
  return i.complete&&i.naturalWidth?i:null}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function draw(c,card,x,y,w,h,redraw){
