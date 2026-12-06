@@ -114,12 +114,13 @@ window.IMG_EXT = 'webp';
   function slug(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
   // Where photos live: your Supabase Storage bucket (default when SUPABASE_URL is set) or the local cards/ folder.
   // Set window.CARD_PHOTOS='local' in supabase-config.js to use the cards/ folder instead.
-  var BASE='cards/';
-  if(window.CARD_PHOTOS!=='local'&&window.SUPABASE_URL)BASE=String(window.SUPABASE_URL).replace(/\/+$/,'')+'/storage/v1/object/public/'+(window.CARD_BUCKET||'cards')+'/';
+  // In Supabase Storage all photos sit together in the bucket (no folders needed). Set window.CARD_FOLDERS=true to use folders there too.
+  var BASE='cards/',FLAT=false;
+  if(window.CARD_PHOTOS!=='local'&&window.SUPABASE_URL){FLAT=!window.CARD_FOLDERS;BASE=String(window.SUPABASE_URL).replace(/\/+$/,'')+'/storage/v1/object/public/'+(window.CARD_BUCKET||'cards')+'/'}
   window.CARDS.forEach(function(c){
     if(c.img!==undefined)return;
     var n=(String(c.id).match(/-(\d+)$/)||[])[1];if(!n)return;
     var g=slug(c.g),m=slug(c.m);
-    c.img=BASE+g+'/'+m+'/'+m+'_'+g+'_'+c.r+'_'+n+'.'+window.IMG_EXT;
+    c.img=BASE+(FLAT?'':g+'/'+m+'/')+m+'_'+g+'_'+c.r+'_'+n+'.'+window.IMG_EXT;
   });
 })();
