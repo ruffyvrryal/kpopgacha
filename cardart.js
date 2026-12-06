@@ -11,13 +11,17 @@ var T={
  legendary:{ph:[25,25,700,1075,38],g:934,n:1004,gs:24,ns:64,num:[690,82,22],font:'Georgia,serif',gc:'#FFE7A6',nc:'#FFF3C9',pos:'50% 30%'}
 };
 // ---- any photo type: tries each extension until one exists (webp, jpg, jpeg, png, avif, upper-case too) ----
-var EXTS=window.IMG_EXTS||['webp','jpg','jpeg','png','avif','JPG','JPEG','PNG'],sel={},reg={};
+var EXTS=window.IMG_EXTS||['webp','jpg','jpeg','png','avif','JPG','JPEG','PNG'],sel=(function(){try{return JSON.parse(localStorage.getItem('kpop:ext')||'{}')}catch(e){return{}}})(),reg={};
 function cands(c){if(c._cd)return c._cd;var b=String(c.img).replace(/\.[A-Za-z0-9]+$/,''),l=[c.img];EXTS.forEach(function(e){var u=b+'.'+e;if(l.indexOf(u)<0)l.push(u)});c._cd=l;return l}
 function cur(c){reg[c.id]=c;return cands(c)[sel[c.id]||0]}
 function nx(el){var c=reg[el.dataset.id];if(!c)return el.remove();var i=+el.dataset.i+1,l=cands(c);if(i<l.length){el.dataset.i=i;el.src=l[i]}else el.remove()}
-function okImg(el){sel[el.dataset.id]=+el.dataset.i}
-function imgFor(c,redraw){var l=cands(c),i=sel[c.id]||0;
- while(i<l.length){var im=load(l[i],redraw);if(im&&im.naturalWidth){sel[c.id]=i;return im}var o=imgs[l[i]];if(o&&o.bad){i++;continue}return null}
+function okImg(el){setSel(el.dataset.id,+el.dataset.i)}
+function setSel(id,i){if(sel[id]===i)return;sel[id]=i;clearTimeout(setSel.t);setSel.t=setTimeout(function(){try{localStorage.setItem('kpop:ext',JSON.stringify(sel))}catch(e){}},600)}
+function imgFor(c,redraw){var l=cands(c),i=sel[c.id]||0,im=load(l[i],redraw);
+ if(im&&im.naturalWidth)return im;
+ if(!(imgs[l[i]]&&imgs[l[i]].bad))return null;
+ for(var j=0;j<l.length;j++)if(j!=i)load(l[j],redraw);
+ for(j=0;j<l.length;j++){if(j==i)continue;var o=imgs[l[j]];if(o&&o.complete&&o.naturalWidth){setSel(c.id,j);return o}if(!(o&&o.bad))return null}
  return null}
 function tp(c){return T[c.r]||T.common}
 function key(c){return T[c.r]?c.r:'common'}

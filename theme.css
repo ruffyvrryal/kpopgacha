@@ -5,7 +5,7 @@ h1,h2{letter-spacing:-.01em}
 #opener h1,#photobook h1,#games h1,.acard h1{background:linear-gradient(180deg,#fff,#e3b8ff 60%,#ff8fd6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
 .sub,#msg,#cnt,.acard .tag{color:#cdbdf5}
 /* top bar */
-#bar{background:linear-gradient(180deg,#1b0a3fe6,#12062acc)!important;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff1c!important;gap:12px}
+#bar{background:linear-gradient(180deg,#1b0a3ff5,#150833f0)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid #ffffff1c!important;gap:12px}
 #bar::before{content:"KPOP";font:italic 800 24px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;background:linear-gradient(180deg,#fff,#d8a4ff 55%,#ff72cf);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #c44cff99);padding-right:2px}
 #bar::after{content:"PACKS";position:absolute;left:12px;bottom:3px;font:italic 600 9px/1 Georgia,serif;letter-spacing:.32em;color:#e6c9ff;margin-left:8px;display:none}
 .pill{background:linear-gradient(160deg,#ffffff18,#ffffff08)!important;border:1px solid #ff4fb877!important;font-size:13px!important;padding:5px 12px!important;box-shadow:0 0 14px #ff4fb833,inset 0 1px 0 #ffffff33!important}
@@ -34,7 +34,7 @@ h1,h2{letter-spacing:-.01em}
 .tile b{font-size:17px}.tile span{font-size:12.5px;color:#cdbdf5;line-height:1.4;display:block}
 .tile em{font-style:normal;font-weight:800;font-size:13px;color:#ff8fd6;white-space:nowrap}
 /* nav */
-#nav{background:linear-gradient(0deg,#1b0a3ff0,#12062acc)!important;backdrop-filter:blur(18px);border-top:1px solid #ffffff1c!important}
+#nav{background:linear-gradient(0deg,#1b0a3ff7,#150833f2)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-top:1px solid #ffffff1c!important}
 #nav button{color:#b9a6e6;font-size:11.5px;gap:3px}
 #nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #nav button.on{color:#fff}#nav button.on svg{stroke:#ff6cc6;filter:drop-shadow(0 0 8px #ff4fb8) drop-shadow(0 0 14px #ff4fb8)}
@@ -63,3 +63,7 @@ h1,h2{letter-spacing:-.01em}
 
 /* popup card back = same design as the pack opening back */
 #photobook .bk{background:url(cards/card-back.webp) center/cover!important;border:0!important;padding:0!important;font-size:0!important;color:transparent!important}
+
+/* ---- performance: freeze the floating background while the 3D photobook is open ---- */
+html.pb #fx{display:none!important}
+html.pb *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}

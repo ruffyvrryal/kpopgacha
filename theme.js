@@ -4,6 +4,8 @@ var $=function(i){return document.getElementById(i)};
 var ico={packs:'<svg viewBox="0 0 24 24"><path d="M12 3l8 5-8 13L4 8z"/><path d="M4 8h16M12 3v18" opacity=".5"/></svg>',games:'<svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 014 4v2a3 3 0 01-5 2l-1-1H9l-1 1a3 3 0 01-5-2v-2a4 4 0 014-4z"/><path d="M8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"/></svg>',book:'<svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>'};
 var m={opener:'packs',games:'games',photobook:'book'};
 [].forEach.call(document.querySelectorAll('#nav button'),function(b){var s=b.querySelector('span');if(s){var d=document.createElement('i');d.innerHTML=ico[m[b.dataset.v]];d.style.display='contents';b.replaceChild(d,s)}});
+// pause the animated background while the 3D photobook is on screen (big FPS win)
+(function(){var pb=$('photobook');if(!pb)return;var f=function(){document.documentElement.classList.toggle('pb',!pb.hidden)};f();new MutationObserver(f).observe(pb,{attributes:true,attributeFilter:['hidden']})})();
 // avatar mirrors #who
 var who=$('who');if(who){var av=document.createElement('div');av.id='av';who.parentNode.insertBefore(av,$('out'));
   var up=function(){av.textContent=(who.textContent||'?').trim().charAt(0)||'?';av.title=who.textContent};up();new MutationObserver(up).observe(who,{childList:true,characterData:true,subtree:true})}
