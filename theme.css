@@ -1,0 +1,48 @@
+/* KPOP Packs theme: neon purple glass (loaded last) */
+:root{--bg:#12062a;--pn:#1d0d42;--pk:#ff4fb8;--vi:#8b4dff;--lv:#c9b3ff;--tx:#f7f1ff;--grad:linear-gradient(90deg,#8a3dff,#d63be0 60%,#ff4fb8)}
+html,body{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif!important;background:radial-gradient(120% 55% at 15% 0%,#5a1fb066,transparent 60%),radial-gradient(90% 45% at 100% 28%,#d1239a3d,transparent 62%),radial-gradient(80% 40% at 0% 85%,#6a2cd244,transparent 60%),linear-gradient(180deg,#160835,#0a0318 75%)!important;background-attachment:fixed!important}
+h1,h2{letter-spacing:-.01em}
+#opener h1,#photobook h1,#games h1,.acard h1{background:linear-gradient(180deg,#fff,#e3b8ff 60%,#ff8fd6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.sub,#msg,#cnt,.acard .tag{color:#cdbdf5}
+/* top bar */
+#bar{background:linear-gradient(180deg,#1b0a3fe6,#12062acc)!important;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff1c!important;gap:12px}
+#bar::before{content:"KPOP";font:italic 800 24px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;background:linear-gradient(180deg,#fff,#d8a4ff 55%,#ff72cf);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #c44cff99);padding-right:2px}
+#bar::after{content:"PACKS";position:absolute;left:12px;bottom:3px;font:italic 600 9px/1 Georgia,serif;letter-spacing:.32em;color:#e6c9ff;margin-left:8px;display:none}
+.pill{background:linear-gradient(160deg,#ffffff18,#ffffff08)!important;border:1px solid #ff4fb877!important;font-size:13px!important;padding:5px 12px!important;box-shadow:0 0 14px #ff4fb833,inset 0 1px 0 #ffffff33!important}
+#who{flex:1;font-size:0;color:transparent;position:relative;min-height:36px}
+#av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#8a3dff,#ff4fb8);box-shadow:0 0 0 2px #ffffff33,0 0 14px #c44cff88;margin-left:auto;flex:none;text-transform:uppercase}
+#bar button{border-color:#ffffff33!important;color:#e9dcff!important;background:#ffffff0d!important;min-height:32px!important;padding:0 11px!important;font-size:12px!important}
+/* glass */
+.acard,.tile,.res,.hub .tile,.acard{background:linear-gradient(160deg,#ffffff16,#ffffff06)!important;backdrop-filter:blur(16px);border:1px solid #ffffff26!important;box-shadow:0 12px 40px #0008,inset 0 1px 0 #ffffff2b!important}
+.acard{border-radius:28px!important}
+/* buttons */
+#auth button[type=submit],#games button:not(.alt):not(.tile):not(.cd):not(.op):not(.gback),#opener button:not(.alt),#photobook button:not(.alt),#nx{background:var(--grad)!important;color:#fff!important;border:1px solid #ffffff44!important;box-shadow:0 6px 24px #b03be099,inset 0 1px 0 #ffffff66!important;font-weight:800}
+#games button.alt,#opener button.alt,#photobook button.alt,#pv,#fs,#s360{background:#ffffff0a!important;border:1.5px solid #b79cffaa!important;color:#e9dcff!important}
+.tabs{background:#00000040!important;border:1px solid #ffffff1a}
+.tabs button.on{background:var(--grad)!important;color:#fff!important;box-shadow:0 0 18px #d63be088!important}
+#auth input{background:#00000044!important;border:1px solid #b79cff55!important;padding-left:44px!important;border-radius:16px!important}
+#auth #ae{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23c9b3ff' stroke-width='1.8'%3E%3Crect x='2' y='4' width='16' height='12' rx='2'/%3E%3Cpath d='M2 6l8 6 8-6'/%3E%3C/svg%3E")!important}
+#auth #ap,#auth #ap2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23c9b3ff' stroke-width='1.8'%3E%3Crect x='3' y='9' width='14' height='9' rx='2'/%3E%3Cpath d='M6 9V6a4 4 0 018 0v3'/%3E%3C/svg%3E")!important}
+#auth input{background-repeat:no-repeat!important;background-position:14px center!important}
+.soc{display:grid;gap:12px}.soc .or{display:flex;align-items:center;gap:10px;color:#a99bd6;font-size:12px}.soc .or::before,.soc .or::after{content:"";flex:1;height:1px;background:#ffffff22}
+.soc .row{display:flex;justify-content:center;gap:14px}
+#auth .soc button{width:50px;height:50px;min-height:50px;padding:0;border-radius:50%;background:#ffffff10!important;border:1px solid #ffffff33!important;box-shadow:none!important;color:#fff!important;font-size:18px;font-weight:800}
+/* minigame tiles */
+.hub .tile{display:grid!important;grid-template-columns:58px 1fr auto;align-items:center;gap:14px;padding:14px 16px!important;border-radius:22px!important;color:#fff}
+.tile .ti{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#e7c5ff,#8a3dff 60%,#4a1a9c);box-shadow:0 0 18px #a64dff99,inset 0 1px 0 #fff8}
+.tile .ti svg{width:28px;height:28px}
+.tile b{font-size:17px}.tile span{font-size:12.5px;color:#cdbdf5;line-height:1.4;display:block}
+.tile em{font-style:normal;font-weight:800;font-size:13px;color:#ff8fd6;white-space:nowrap}
+/* nav */
+#nav{background:linear-gradient(0deg,#1b0a3ff0,#12062acc)!important;backdrop-filter:blur(18px);border-top:1px solid #ffffff1c!important}
+#nav button{color:#b9a6e6;font-size:11.5px;gap:3px}
+#nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav button.on{color:#fff}#nav button.on svg{stroke:#ff6cc6;filter:drop-shadow(0 0 8px #ff4fb8) drop-shadow(0 0 14px #ff4fb8)}
+#nav button.on::before{background:linear-gradient(90deg,transparent,#ff4fb8,#fff,#ff4fb8,transparent)!important}
+/* photobook chips */
+#gt button{border-radius:999px!important;min-height:30px!important;padding:0 12px!important;font-size:12px!important}
+/* spin & win */
+#sp{padding:0 16px;text-align:center}#sp .wheel{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:8px auto 18px}
+#sp canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 6px #ffffff22,0 0 40px #c44cffaa;transition:transform 4.2s cubic-bezier(.12,.7,.1,1)}
+#sp .ptr{position:absolute;left:50%;top:-10px;width:26px;height:34px;margin-left:-13px;background:linear-gradient(#fff,#ff4fb8);clip-path:polygon(50% 100%,0 0,100% 0);filter:drop-shadow(0 2px 6px #000a);z-index:2}
+#sp #spin{min-width:180px}

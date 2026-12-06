@@ -20,6 +20,7 @@ C.form=function(mode,em,pw,pw2,er){
   }).catch(function(){er.textContent='Could not reach the server. Try again.'})};
 C.restore=function(){return sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(!s)return null;C.uid=s.user.id;
   return C.load().then(function(d){return{email:s.user.email,data:d}})}).catch(function(){return null})};
+C.oauth=function(p){sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}})};
 C.out=function(){flush();return sb.auth.signOut().catch(function(){})};
 window.Cloud=C;
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>K-pop Gacha</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,800&family=Inter:wght@500;700;800&display=swap">
 <style>
 :root{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .45 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--bg:#1B1030;--tx:#F6F0FF;--pk:#FF5FA2;--lv:#B79CFF;--vi:#7B4DFF;--pn:#2A1558;--ok:#5BE3A0;--no:#FF6B7A;color-scheme:dark}
 *{box-sizing:border-box}
@@ -217,6 +217,7 @@ go:function(v){['opener','games','photobook'].forEach(function(s){document.getEl
  [].forEach.call(document.querySelectorAll('#nav button'),function(x){x.classList.toggle('on',x.dataset.v===v)});
  if(v==='opener')Opener.sync();if(v==='games')Games.hub();if(v==='photobook')Photobook.enter();this.render();window.scrollTo(0,0)}};App.init();
 </script>
+<script src="theme.js"></script>
 <script>(function(){
 var G=[
 {n:'IVE',m:['Yujin','Gaeul','Rei','Wonyoung','Liz','Leeseo']},
@@ -232,14 +233,14 @@ var G=[
 var cur='',$=function(i){return document.getElementById(i)};
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
-function show(v){['hub','mm','tr'].forEach(function(s){$(s).hidden=s!==v});stop()}
+function show(v){['hub','mm','tr','sp'].forEach(function(s){$(s).hidden=s!==v});stop()}
 var timer=null;function stop(){clearInterval(timer);timer=null}
 function end(win,title,text){stop();if(win){App.add()}$('ro').hidden=!win;$('ra').className=win?'alt':''
   $('rt').textContent=title;$('rp').textContent=text+(win?' You earned 1 pack.':'');$('ov').classList.add('show');$('ra').focus()}
-$('ra').onclick=function(){$('ov').classList.remove('show');cur==='mm'?mm():tr()};
+$('ra').onclick=function(){$('ov').classList.remove('show');({mm:mm,tr:tr,sp:sp})[cur]()};
 $('rb').onclick=function(){$('ov').classList.remove('show');show('hub')};
 [].forEach.call(document.querySelectorAll('[data-back]'),function(b){b.onclick=function(){show('hub')}});
-$('ro').onclick=function(){$('ov').classList.remove('show');App.go('opener')};$('b1').onclick=mm;$('b2').onclick=tr;
+$('ro').onclick=function(){$('ov').classList.remove('show');App.go('opener')};$('b1').onclick=mm;$('b2').onclick=tr;function sp(){cur='sp';show('sp')}$('b3').onclick=sp;$('spin').onclick=function(){$('spin').disabled=true;__spin(function(w){$('spin').disabled=false;end(w,w?'Pack won!':'So close!',w?'The wheel landed on a pack.':'The wheel landed on a miss. Spin again!')})};
 
 /* Memory Match */
 var first=null,lock=false,moves=0,pairs=0,t0=0;
@@ -467,5 +468,6 @@ fx.innerHTML=h;
 var hero=document.createElement('div');hero.className='hero';hero.style.backgroundImage='url(cards/pack-front.jpeg)';
 document.querySelector('.acard').prepend(hero)})();
 </script>
+<link rel="stylesheet" href="theme.css">
 </body>
 </html>
