@@ -38,7 +38,7 @@ Every idol has a folder: `cards/<group>/<idol>/`  (e.g. `cards/ive/yujin/`).
 Upload the photo there named `idol_group_rarity_number.webp`, e.g. `yujin_ive_common_01.webp`.
 The full list of expected names is in `cards/FILENAMES.txt`.
 - Use lowercase. Rarity is common, rare or legendary, and the number matches the card id (ive-yujin-02 is legendary -> `yujin_ive_legendary_02.webp`).
-- Using PNG or JPG? Change `IMG_EXT` at the bottom of `cards.js`.
+- Any photo type works: webp, jpg, jpeg, png or avif. The site finds whichever one you uploaded, so you can mix types. Only the name before the dot has to match.
 - A card with no photo shows a placeholder until you upload one.
 - A new extra card (e.g. a 3rd Yujin) needs one new line in `cards.js` (rarity), then its photo.
 

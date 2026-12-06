@@ -107,7 +107,8 @@ window.CARDS = [
 ];
 
 // ---- Automatic photo paths: just drop photos into the folders, no edits needed. ----
-// Change IMG_EXT to 'png' or 'jpg' if you upload those instead of WebP.
+// Photos can be webp, jpg, jpeg, png or avif: the site finds whichever file you uploaded.
+// IMG_EXT is just the type it tries first.
 window.IMG_EXT = 'webp';
 (function(){
   function slug(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}

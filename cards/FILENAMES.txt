@@ -1,5 +1,5 @@
 EXPECTED PHOTO FILENAMES (one per card in cards.js)
-Name format:  idol_group_rarity_number.webp   e.g.  yujin_ive_common_01.webp
+Name format:  idol_group_rarity_number.webp (or .jpg .jpeg .png .avif)  e.g.  yujin_ive_common_01.webp
 Put each file in the folder shown. The rarity and number come from the card in cards.js
 (ive-yujin-02 is legendary -> yujin_ive_legendary_02.webp). If you change a card's rarity in cards.js, rename its photo too.
 Cards with no photo yet just show the placeholder silhouette.

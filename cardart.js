@@ -10,6 +10,15 @@ var T={
  rare:     {ph:[27,27,696,1071,29],g:926,n:1010,gs:27,ns:72,num:[690,82,23],font:'Inter,Arial,sans-serif',gc:'#9BEAFF',nc:'#FFFFFF',pos:'50% 30%'},
  legendary:{ph:[25,25,700,1075,38],g:934,n:1004,gs:24,ns:64,num:[690,82,22],font:'Georgia,serif',gc:'#FFE7A6',nc:'#FFF3C9',pos:'50% 30%'}
 };
+// ---- any photo type: tries each extension until one exists (webp, jpg, jpeg, png, avif, upper-case too) ----
+var EXTS=window.IMG_EXTS||['webp','jpg','jpeg','png','avif','JPG','JPEG','PNG'],sel={},reg={};
+function cands(c){if(c._cd)return c._cd;var b=String(c.img).replace(/\.[A-Za-z0-9]+$/,''),l=[c.img];EXTS.forEach(function(e){var u=b+'.'+e;if(l.indexOf(u)<0)l.push(u)});c._cd=l;return l}
+function cur(c){reg[c.id]=c;return cands(c)[sel[c.id]||0]}
+function nx(el){var c=reg[el.dataset.id];if(!c)return el.remove();var i=+el.dataset.i+1,l=cands(c);if(i<l.length){el.dataset.i=i;el.src=l[i]}else el.remove()}
+function okImg(el){sel[el.dataset.id]=+el.dataset.i}
+function imgFor(c,redraw){var l=cands(c),i=sel[c.id]||0;
+ while(i<l.length){var im=load(l[i],redraw);if(im&&im.naturalWidth){sel[c.id]=i;return im}var o=imgs[l[i]];if(o&&o.bad){i++;continue}return null}
+ return null}
 function tp(c){return T[c.r]||T.common}
 function key(c){return T[c.r]?c.r:'common'}
 function pad(n){n=String(n||0);while(n.length<3)n='0'+n;return n}
@@ -21,7 +30,7 @@ function pc(v,d){return (v/d*100).toFixed(3)+'%'}
 function face(c,holo){
  var k=key(c),t=tp(c),p=t.ph,S='font-family:'+t.font+';paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-linejoin:round;font-weight:700';
  var ph='<div class="ph" style="left:'+pc(p[0],W)+';top:'+pc(p[1],H)+';width:'+pc(p[2],W)+';height:'+pc(p[3],H)+';border-radius:'+pc(p[4],p[2])+'/'+pc(p[4],p[3])+'"><em class="hd"></em><em class="bd"></em>'+
-  (c.img?'<img class="cimg" src="'+esc(c.img)+'" alt="" style="object-position:'+t.pos+'" onerror="this.remove()">':'')+'</div>';
+  (c.img?'<img class="cimg" src="'+esc(cur(c))+'" data-id="'+esc(c.id)+'" data-i="'+(sel[c.id]||0)+'" draggable="false" alt="" style="object-position:'+t.pos+'" onerror="CardArt.nx(this)" onload="CardArt.ok(this)">':'')+'</div>';
  var tx='<svg class="ct" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+
   '<text x="'+t.num[0]+'" y="'+t.num[1]+'" text-anchor="end" font-size="'+t.num[2]+'" fill="#fff" style="font-family:'+t.font+'">No. '+pad(c._no)+'</text>'+
   '<text x="375" y="'+t.g+'" text-anchor="middle" font-size="'+t.gs+'" letter-spacing="5" fill="'+t.gc+'" style="'+S+';stroke-width:4">'+esc(String(c.g).toUpperCase())+'</text>'+
@@ -33,7 +42,7 @@ function face(c,holo){
 var imgs={};
 function load(src,cb){var i=imgs[src];
  if(i){if(i.complete&&i.naturalWidth)return i;if(!i.bad&&cb)i._q.push(cb);return null}
- i=new Image();i._q=cb?[cb]:[];i.onload=function(){var q=i._q;i._q=[];q.forEach(function(f){f()})};i.onerror=function(){i.bad=1};i.src=src;imgs[src]=i;
+ i=new Image();i._q=cb?[cb]:[];i.onload=function(){var q=i._q;i._q=[];q.forEach(function(f){f()})};i.onerror=function(){i.bad=1;var q=i._q;i._q=[];q.forEach(function(f){f()})};i.src=src;imgs[src]=i;
  return i.complete&&i.naturalWidth?i:null}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function draw(c,card,x,y,w,h,redraw){
@@ -42,7 +51,7 @@ function draw(c,card,x,y,w,h,redraw){
  var u=load('cards/frames/'+k+'-under.svg',redraw);if(u)c.drawImage(u,0,0,W,H);
  c.save();rr(c,p[0],p[1],p[2],p[3],p[4]);c.clip();
  var g=c.createLinearGradient(p[0],p[1],p[0]+p[2]*.6,p[1]+p[3]);g.addColorStop(0,'#4B2A8A');g.addColorStop(1,'#1B1030');c.fillStyle=g;c.fillRect(p[0],p[1],p[2],p[3]);
- var im=card.img&&load(card.img,redraw);
+ var im=card.img&&imgFor(card,redraw);
  if(im&&im.naturalWidth){var a=im.naturalWidth/im.naturalHeight,r=p[2]/p[3],sw,sh,sx,sy;
   if(a>r){sh=im.naturalHeight;sw=sh*r;sx=(im.naturalWidth-sw)/2;sy=0}else{sw=im.naturalWidth;sh=sw/r;sx=0;sy=(im.naturalHeight-sh)*(k==='common'?.22:.3)}
   c.drawImage(im,sx,sy,sw,sh,p[0],p[1],p[2],p[3])}
@@ -55,5 +64,5 @@ function draw(c,card,x,y,w,h,redraw){
  tx(String(card.m),t.n,nsz(t,card.m),t.nc,7);
  c.restore()}
 
-window.CardArt={face:face,draw:draw,pad:pad};
+window.CardArt={face:face,draw:draw,pad:pad,nx:nx,ok:okImg};
 })();
