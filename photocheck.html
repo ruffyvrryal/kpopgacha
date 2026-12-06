@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo check</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;background:#12062a;color:#f3eaff;margin:0;padding:16px;max-width:760px;margin:auto}
+h1{font-size:20px}.box{background:#ffffff12;border-radius:12px;padding:12px 14px;margin:10px 0;word-break:break-all}
+.ok{color:#5be3a0}.no{color:#ff8a98}.row{padding:6px 0;border-bottom:1px solid #ffffff18;display:flex;gap:10px;justify-content:space-between}
+code{color:#ffb3e1}</style></head><body>
+<h1>Card photo check</h1>
+<div class="box" id="src">Loading...</div>
+<div class="box" id="sum"></div>
+<div id="list"></div>
+<script src="supabase-config.js"></script><script src="cards.js"></script>
+<script>
+var EX=window.IMG_EXTS||['webp','jpg','jpeg','png','avif','JPG','JPEG','PNG'];
+var first=window.CARDS[0].img,base=first.slice(0,first.lastIndexOf('/')+1);
+document.getElementById('src').innerHTML='Photos are loaded from:<br><code>'+base+'</code><br>'+(window.SUPABASE_URL&&window.CARD_PHOTOS!=='local'?'Mode: Supabase Storage':'Mode: local cards/ folder (SUPABASE_URL is empty or CARD_PHOTOS=local)');
+var found=0,list=document.getElementById('list'),done=0,total=window.CARDS.length;
+function test(url){return new Promise(function(r){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){r(true)};i.onerror=function(){r(false)};i.src=url})}
+window.CARDS.forEach(function(c){var d=document.createElement('div');d.className='row';d.innerHTML='<span>'+c.g+' '+c.m+' ('+c.r+')</span><span>checking...</span>';list.appendChild(d);
+  var b=c.img.replace(/\.[A-Za-z0-9]+$/,''),cand=EX.map(function(e){return b+'.'+e}),i=0;
+  (function next(){if(i>=cand.length){d.lastChild.className='no';d.lastChild.textContent='missing: '+b.split('/').pop()+'.(webp/jpg/png)';fin();return}
+    test(cand[i]).then(function(ok){if(ok){found++;d.lastChild.className='ok';d.lastChild.textContent='found .'+EX[i];fin()}else{i++;next()}})})()});
+function fin(){done++;document.getElementById('sum').textContent=found+' of '+total+' photos found'+(done<total?' (checking '+done+'/'+total+')':'')}
+</script></body></html>
