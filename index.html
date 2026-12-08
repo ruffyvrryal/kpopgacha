@@ -141,14 +141,14 @@ body{background:transparent}
 <div id="fx" aria-hidden="true"></div>
 <section id="auth" hidden><div class="acard">
 <h1>K-pop Gacha</h1><p class="tag">Log in or register with any email to open packs and fill your photobook.</p>
-<div class="tabs"><button type="button" id="tl" class="on">Log in</button><button type="button" id="tr2">Register</button></div>
+<div class="tabs" role="tablist" aria-label="Account"><button type="button" id="tl" class="on" role="tab" aria-selected="true">Log in</button><button type="button" id="tr2" role="tab" aria-selected="false">Register</button></div>
 <form id="af" novalidate>
-<input id="ae" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
-<input id="ap" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" aria-label="Password">
-<input id="ap2" type="password" placeholder="Repeat password" autocomplete="new-password" aria-label="Repeat password" hidden>
+<div class="fld"><label for="ae">Email</label><input id="ae" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></div>
+<div class="fld"><label for="ap">Password</label><div class="pw"><input id="ap" type="password" placeholder="Your password" autocomplete="current-password"><button type="button" class="pwt" id="apt" aria-label="Show password" aria-pressed="false" aria-controls="ap ap2">Show</button></div><p class="hint" id="aph" hidden>Use at least 6 characters.</p></div>
+<div class="fld" id="fld2" hidden><label for="ap2">Repeat password</label><input id="ap2" type="password" placeholder="Repeat your password" autocomplete="new-password" hidden></div>
 <p class="err" id="aerr" role="alert"></p>
 <button type="submit" id="asb">Log in</button>
-</form></div></section><div id="shell" hidden>
+</form><p class="anote" id="anote"></p></div></section><div id="shell" hidden>
 <div id="bar"><div class="pill">Packs: <span id="bpc">0</span></div><div id="who"></div><button id="ng">New game</button><button id="out">Log out</button></div>
 <div class="ngv" id="ngov"><div class="ngd" role="dialog" aria-modal="true" aria-labelledby="ngt"><h2 id="ngt">Start a new game?</h2><p>This erases <b>all</b> your progress: every card in your photobook and all your packs. This can’t be undone.</p><div class="ngr"><button id="ngy">Yes, reset everything</button><button id="ngn">Cancel</button></div></div></div>
 <div id="views">
@@ -488,5 +488,7 @@ var hero=document.createElement('div');hero.className='hero';hero.style.backgrou
 document.querySelector('.acard').prepend(hero)})();
 </script>
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="ui-upgrade.css">
+<script src="ui-upgrade.js"></script>
 </body>
 </html>

@@ -51,3 +51,6 @@ A card has one photobook slot. Getting it again only raises its copies count. Th
 3. Nothing else: when `SUPABASE_URL` is set in `supabase-config.js`, the site loads photos from the bucket automatically.
 Want folders in the bucket instead? Add `window.CARD_FOLDERS = true;` to `supabase-config.js` and upload to `ive/yujin/...`.
 To use the local `cards/` folder instead, add `window.CARD_PHOTOS = 'local';`.
+
+## UI upgrade layer
+`ui-upgrade.css` + `ui-upgrade.js` hold the scoped login, navigation, minigame and account-sheet upgrade. See `UPGRADE_NOTES.md`. Remove the two lines at the end of `index.html` that load them to return to the previous look.
