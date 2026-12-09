@@ -30,6 +30,68 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function nsz(t,m){return Math.min(t.ns,Math.floor(560/(Math.max(String(m).length,1)*.62)))}
 function pc(v,d){return (v/d*100).toFixed(3)+'%'}
 
+// ---------- legendary autographs ----------
+// Only LEGENDARY cards get a signature. Drop one image per idol into cards/autographs/ named  idol_group.<ext>
+// (e.g. yujin_ive.webp, wonyoung_ive.png). White-background or transparent files both work: the ink is
+// cut out and tinted in the browser. An idol with no file simply shows no signature.
+// Tweak the look here (or set window.SIG_COLOR / window.AUTOGRAPH_DIR in supabase-config.js):
+var SG={dir:window.AUTOGRAPH_DIR||'cards/autographs/',exts:window.SIG_EXTS||['webp','png','jpg','jpeg'],color:window.SIG_COLOR||'#FFF3C9',
+ box:{cx:500,cy:640,w:340,h:200,rot:-6}},sigs={};   // cx,cy = centre in template pixels (750 x 1125); w,h = largest size; rot = degrees
+function slug(t){t=String(t);if(t.normalize)t=t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'');return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function sigKey(c){return slug(c.m)+'_'+slug(c.g)}
+function sigProc(im){
+ var w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)return null;
+ var s=Math.min(1,640/Math.max(w,h)),cw=Math.max(1,Math.round(w*s)),ch=Math.max(1,Math.round(h*s)),n=cw*ch,i,o;
+ var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var x=cv.getContext('2d');
+ try{x.drawImage(im,0,0,cw,ch);var d=x.getImageData(0,0,cw,ch)}catch(e){return null}
+ var p=d.data,a=new Float32Array(n),tr=0;
+ for(i=0;i<n;i++)if(p[i*4+3]<250)tr++;
+ var useA=tr/n>.2;                                   // transparent file: ink = alpha. Opaque file: ink = darkness.
+ for(i=0;i<n;i++){o=i*4;a[i]=useA?p[o+3]/255:1-(p[o]*.299+p[o+1]*.587+p[o+2]*.114)/255}
+ var hist=new Uint32Array(256),cnt=0;
+ for(i=0;i<n;i++)if(a[i]>.05){hist[Math.min(255,a[i]*255|0)]++;cnt++}
+ if(cnt<20)return null;
+ var acc=0,hi=1,t=cnt*.01;for(i=255;i>=0;i--){acc+=hist[i];if(acc>=t){hi=i/255;break}}
+ hi=Math.max(.35,hi);var lo=useA?.03:.12,x0=cw,y0=ch,x1=0,y1=0,solid=0;
+ for(i=0;i<n;i++){var v=(a[i]-lo)/(hi-lo);v=v<=0?0:v>=1?1:Math.pow(v,.75);a[i]=v;if(v>.5)solid++;
+  if(v>.08){var px=i%cw,py=(i/cw)|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}}
+ if(solid/n>.45||x1<=x0||y1<=y0)return null;          // blank / all-black / unusable file
+ var m=SG.color.replace('#',''),R=parseInt(m.substr(0,2),16),G=parseInt(m.substr(2,2),16),B=parseInt(m.substr(4,2),16);
+ var bw=x1-x0+1,bh=y1-y0+1,pad=12,ink=document.createElement('canvas');ink.width=bw;ink.height=bh;
+ var ix=ink.getContext('2d'),id=ix.createImageData(bw,bh),q=id.data;
+ for(var yy=0;yy<bh;yy++)for(var xx=0;xx<bw;xx++){var vv=a[(y0+yy)*cw+x0+xx],k=(yy*bw+xx)*4;q[k]=R;q[k+1]=G;q[k+2]=B;q[k+3]=vv*255}
+ ix.putImageData(id,0,0);
+ var dk=document.createElement('canvas');dk.width=bw;dk.height=bh;var dx=dk.getContext('2d');dx.drawImage(ink,0,0);
+ dx.globalCompositeOperation='source-in';dx.fillStyle='#2A0F3E';dx.fillRect(0,0,bw,bh);          // dark twin of the ink
+ var out=document.createElement('canvas');out.width=bw+pad*2;out.height=bh+pad*2;var ox=out.getContext('2d');
+ var r=Math.max(2,Math.round(Math.max(bw,bh)/170));
+ ox.shadowColor='rgba(20,0,40,.85)';ox.shadowBlur=r*2.5;
+ for(var j=0;j<12;j++){var an=j/12*Math.PI*2;ox.drawImage(dk,pad+Math.cos(an)*r,pad+Math.sin(an)*r)}   // thin dark outline + soft halo: readable on light AND dark photos
+ ox.shadowColor='transparent';ox.drawImage(ink,pad,pad);
+ return out}
+function sigUrl(cv){try{var d=cv.toDataURL('image/png'),b=atob(d.split(',')[1]),n=b.length,u=new Uint8Array(n);while(n--)u[n]=b.charCodeAt(n);return URL.createObjectURL(new Blob([u],{type:'image/png'}))}catch(e){return ''}}   // synchronous, no idle-time dependency
+function sigFire(s){var q=s.q;s.q=[];q.forEach(function(f){f()})}
+function sigCss(s){var b=SG.box;return'position:absolute;pointer-events:none;left:'+pc(b.cx-s.w/2,W)+';top:'+pc(b.cy-s.h/2,H)+';width:'+pc(s.w,W)+';height:'+pc(s.h,H)+';transform:rotate('+b.rot+'deg)'}
+function sigGet(c,cb){
+ if(!c||c.r!=='legendary')return null;
+ var key=sigKey(c),s=sigs[key];
+ if(!s){s=sigs[key]={q:[]};
+  var l=c.sig?[c.sig]:SG.exts.map(function(e){return SG.dir+key+'.'+e});
+  (function next(i){
+   if(i>=l.length){s.bad=1;sigFire(s);return}
+   var im=new Image();im.crossOrigin='anonymous';
+   im.onload=function(){var cv=sigProc(im);if(!cv){s.bad=1;sigFire(s);return}
+    s.cv=cv;var asp=cv.width/cv.height,wd=Math.min(SG.box.w,SG.box.h*asp);s.w=wd;s.h=wd/asp;s.ready=1;sigFire(s);
+    s.url=sigUrl(cv);
+    if(s.url)[].forEach.call(document.querySelectorAll('img.sig[data-sg="'+key+'"]'),function(el){el.src=s.url;el.setAttribute('style',sigCss(s));el.hidden=false})};
+   im.onerror=function(){next(i+1)};im.src=l[i]})(0)}
+ if(!s.ready&&!s.bad&&cb)s.q.push(cb);
+ return s}
+function sigHtml(c){
+ if(c.r!=='legendary')return'';
+ var s=sigGet(c);if(s&&s.bad)return'';
+ return'<img class="sig" data-sg="'+sigKey(c)+'" alt="" draggable="false"'+(s&&s.url?' src="'+s.url+'" style="'+sigCss(s)+'"':' hidden')+'>'}
+
 // ---------- HTML version (pack reveal + card viewer) ----------
 function face(c,holo){
  var k=key(c),t=tp(c),p=t.ph,S='font-family:'+t.font+';paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-linejoin:round;font-weight:700';
@@ -39,7 +101,7 @@ function face(c,holo){
   '<text x="'+t.num[0]+'" y="'+t.num[1]+'" text-anchor="end" font-size="'+t.num[2]+'" fill="#fff" style="font-family:'+t.font+'">No. '+pad(c._no)+'</text>'+
   '<text x="375" y="'+t.g+'" text-anchor="middle" font-size="'+t.gs+'" letter-spacing="5" fill="'+t.gc+'" style="'+S+';stroke-width:4">'+esc(String(c.g).toUpperCase())+'</text>'+
   '<text x="375" y="'+t.n+'" text-anchor="middle" font-size="'+nsz(t,c.m)+'" fill="'+t.nc+'" style="'+S+';stroke-width:7">'+esc(c.m)+'</text></svg>';
- return '<div class="ca" style="background-image:url(cards/frames/'+k+'-under.svg)">'+ph+'<div class="co" style="background-image:url(cards/frames/'+k+'-over.svg)"></div>'+(holo?'<div class="holo"></div>':'')+tx+'</div>';
+ return '<div class="ca" style="background-image:url(cards/frames/'+k+'-under.svg)">'+ph+sigHtml(c)+'<div class="co" style="background-image:url(cards/frames/'+k+'-over.svg)"></div>'+(holo?'<div class="holo"></div>':'')+tx+'</div>';
 }
 
 // ---------- Canvas version (3D photobook) ----------
@@ -61,6 +123,7 @@ function draw(c,card,x,y,w,h,redraw){
   c.drawImage(im,sx,sy,sw,sh,p[0],p[1],p[2],p[3])}
  else{c.globalAlpha=.55;c.fillStyle='#B79CFF';var cx=p[0]+p[2]/2;c.beginPath();c.arc(cx,p[1]+p[3]*.32,p[2]*.17,0,7);c.fill();c.beginPath();c.ellipse(cx,p[1]+p[3]*.8,p[2]*.29,p[3]*.2,0,Math.PI,0);c.fill();c.globalAlpha=1}
  c.restore();
+ if(card.r==='legendary'){var sg=sigGet(card,redraw);if(sg&&sg.cv){var sb=SG.box;c.save();c.translate(sb.cx,sb.cy);c.rotate(sb.rot*Math.PI/180);c.drawImage(sg.cv,-sg.w/2,-sg.h/2,sg.w,sg.h);c.restore()}}
  var o=load('cards/frames/'+k+'-over.svg',redraw);if(o)c.drawImage(o,0,0,W,H);
  c.textAlign='center';c.lineJoin='round';
  function tx(s,yy,fs,col,sw){c.font='700 '+fs+'px '+t.font;c.lineWidth=sw;c.strokeStyle='rgba(0,0,0,.6)';c.fillStyle=col;c.strokeText(s,375,yy);c.fillText(s,375,yy)}

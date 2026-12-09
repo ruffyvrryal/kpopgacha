@@ -32,3 +32,9 @@ Protected flow: idle pack, tear open, card reveal, swipe, book animation, Photob
 - Online (Supabase) login could not be exercised offline; the new login states react to the same messages the existing code already writes, and were tested by simulating them.
 - Card photos are not in the zip (they live in Supabase Storage), so tests used the built-in placeholders.
 - Fonts were offline in the test sandbox (system fallback).
+
+## Legendary autographs (added later, at your request)
+- `cardart.js` now draws a signature on **legendary cards only**, above the photo and under the frame/gloss/hologram. It shows in the pack reveal, the photobook pages and the card inspector.
+- Signature files live in `cards/autographs/` (50 included), named `idol_group.webp`. See `cards/autographs/README.txt`.
+- KiiiKiii's member is **Leesol** (the card list said "Lea"; display name corrected, card ids unchanged so saved collections still work). Her photos are now named `leesol_kiiikiii_<rarity>_<NN>.webp`. `eunchae_le-sserafim.jpeg` was completely black, so it was left out.
+- Verified: 459/459 common+rare card faces identical to before, 60/60 sampled canvas renders pixel-identical; all 51 legendary cards differ only by the added signature layer.
