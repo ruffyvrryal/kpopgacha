@@ -2,10 +2,11 @@
 
 Scope followed from `CLAUDE.md` / `DESIGN_SPEC.md`: **Cards, Card Packs and the Photobook are untouched.**
 
-## What changed (3 files)
+## What changed (4 files + autographs)
 | File | Change |
 |---|---|
 | `ui-upgrade.css` (new) | All new styling. Every selector is scoped to `#auth`, `#bar`, `#nav`, `#games`, `#ngov`, `#pfov`. |
+| `ui-feel.js` (new) | Sound, vibration and the legendary reveal moment. Watches the pack opener from the outside; no opener code was edited. |
 | `ui-upgrade.js` (new) | Presentation + accessibility only. Observes existing DOM, reads `App` data. No game rules, rewards, auth or saving logic changed. |
 | `index.html` | Login form markup only (visible labels, show/hide password, tab roles) + 2 lines loading the new files. |
 
@@ -38,3 +39,18 @@ Protected flow: idle pack, tear open, card reveal, swipe, book animation, Photob
 - Signature files live in `cards/autographs/` (50 included), named `idol_group.webp`. See `cards/autographs/README.txt`.
 - KiiiKiii's member is **Leesol** (the card list said "Lea"; display name corrected, card ids unchanged so saved collections still work). Her photos are now named `leesol_kiiikiii_<rarity>_<NN>.webp`. `eunchae_le-sserafim.jpeg` was completely black, so it was left out.
 - Verified: 459/459 common+rare card faces identical to before, 60/60 sampled canvas renders pixel-identical; all 51 legendary cards differ only by the added signature layer.
+
+## Sound, vibration and the legendary moment (added later)
+- **Sound & vibration** are OFF until the player turns them on: speaker button in the top bar, or the switch in the account sheet (avatar). The choice is remembered. The first time, the button pulses a few times so people notice it.
+- Sounds are synthesized in the browser (no audio files): pack tear, card flip, swipe, common/rare/legendary reveal, cards dropping into the book, "saved" chime, Memory match/miss, Trivia right/wrong, Spin ticks that slow down with the wheel, win/lose jingles.
+- Vibration works on most Android phones. iPhones don't allow web vibration, so there it is sound only. The opener's own legendary buzz now follows the same toggle.
+- **Legendary moment**: when a legendary card is flipped, gold flash, rotating rays, rising sparks and a "LEGENDARY - idol - group" banner play over the opener (always, even with sound off; reduced-motion users get a simple fade). Sound and vibration follow the toggle.
+
+## Mobile sizing fixes
+- On phones the page used to become wider than the screen on the Photobook tab (the book's decorative glow is 440px wide), which stretched the fixed top bar and nav and pushed the avatar partly off-screen. Fixed with `minimum-scale=1` in the viewport tag plus a sideways-overflow clip. The Photobook itself was not touched.
+- Game screens use a compact phone layout: Back + title on one row, squarer Memory cards, redundant text hidden on short screens. Memory board, Trivia answers, Spin wheel and the login now fit without scrolling from 320x568 up to 430x932.
+
+## Verification of the protected screens (latest run)
+- 3,453 element-states (pack, cards, photobook) compared against your original: **0 differences** in DOM, computed style and layout, at 1280, 820 and 390 px wide.
+- Mobile: all 13 frames pixel-identical. Desktop/tablet: 9 of 13 pixel-identical; the other 4 are mid-animation 3D frames (pack sway, page turn). Those vary run to run even for your untouched original (control test), so they are test timing, not a visual change.
+- Eunchae has no signature (as requested); her legendary card shows normally without one.

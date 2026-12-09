@@ -83,6 +83,12 @@
 #auth #asb::before,#sp #spin::before,#games .res button:not(.alt)::before{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 65%)!important}
 #auth #asb::after,#sp #spin::after,#games .res button:not(.alt)::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent)!important}
 
+/* MOBILE WIDTH FIX. The photobook's decorative glow (#photobook .scene::before) is 440px wide, wider than a phone screen,
+   so on that tab phones widened the whole page (e.g. 360 -> 382px), stretching the fixed top bar and nav and pushing the
+   avatar off-screen. index.html now sets minimum-scale=1 (the browser can no longer zoom out to fit overflow) and sideways
+   overflow is clipped here. Nothing visible changes: the clipped part was already off-screen. */
+html{overflow-x:hidden}
+
 /* =====================================================================
    2. APP SHELL: top bar, bottom navigation, new-game dialog
    ===================================================================== */
@@ -271,6 +277,100 @@
 #games .res-conf i{position:absolute;top:-16px;left:calc(var(--i)*7.2%);width:8px;height:14px;border-radius:2px;background:var(--c);opacity:0}
 #games .res.go .res-conf i{animation:u-fall 1.9s ease-in forwards;animation-delay:calc(var(--i)*55ms)}
 @keyframes u-fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(380px) rotate(560deg)}}
+
+/* =====================================================================
+   5. PHONE LAYOUT: keep each game's board in view, tighten login on short screens
+   ===================================================================== */
+@media (max-width:600px){
+  /* in a game the big "Minigames" heading is redundant: hidden visually, still read by screen readers */
+  #games:not(.mg-hub) header{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #games:not(.mg-hub) main{padding-top:12px;padding-bottom:24px}
+  /* Back button + game title share one row */
+  #mm:not([hidden]),#tr:not([hidden]),#sp:not([hidden]){display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
+  #mm>*,#tr>*,#sp>*{grid-column:1/-1}
+  #mm>.gback,#tr>.gback,#sp>.gback{grid-column:1;margin:0 0 6px}
+  #mm>h2,#tr>h2,#sp>h2{grid-column:2;margin:0 0 6px;text-align:left}
+}
+@media (max-width:600px){
+  #games .cd{aspect-ratio:1/1.25}             /* squarer memory cards so the whole board fits above the nav */
+}
+@media (max-width:600px) and (max-height:760px){
+  #games .mg-rules{display:none}              /* the hub tiles and the reward line already say this */
+  #mm>.sub{display:none}                      /* the live status line under the stats says the same */
+  #games .stats span{padding:7px 6px}
+  #games .mg-status{min-height:20px;margin-bottom:8px}
+  #games .q{min-height:48px;font-size:20px;margin-bottom:10px}
+  #games .op{min-height:52px}
+  #games .ops{gap:10px}
+  #games .mg-timer{margin-bottom:10px}
+}
+@media (max-width:600px) and (max-height:720px){
+  #games .cd{aspect-ratio:1/1.1}
+  #games .key{display:none}
+  #sp .wheel{width:min(68vw,250px);margin:6px auto 12px}
+}
+@media (max-width:600px) and (max-height:600px){
+  #games .cd{aspect-ratio:1/.95}
+  #games .grid{gap:6px}
+  #sp>.sub{display:none}
+  #sp .wheel{width:min(62vw,215px)}
+  #games .res{padding:20px 18px 16px}
+}
+@media (max-height:700px){
+  #auth{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #auth .acard{padding:20px 18px 16px;gap:12px}
+  #auth .acard .hero{width:64px}
+  #auth .acard h1{font-size:26px}
+  #auth .acard .tag{font-size:13px;line-height:1.45}
+  #auth form{gap:10px}
+  #auth input{min-height:46px}
+  #auth #asb{min-height:48px}
+}
+
+/* =====================================================================
+   6. SOUND TOGGLE + LEGENDARY REVEAL MOMENT
+   ===================================================================== */
+#bar button#sfxb{flex:none;width:40px!important;height:40px;min-height:40px!important;padding:0!important;display:grid;place-items:center;border-radius:50%;
+  color:#cbb6ee!important;background:rgba(255,255,255,.06)!important;border:1px solid var(--u-border-strong)!important;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+#bar button#sfxb:hover{color:#fff!important;background:rgba(255,255,255,.14)!important}
+#bar button#sfxb.on{color:#fff!important;background:linear-gradient(135deg,rgba(124,58,237,.6),rgba(214,32,138,.6))!important;border-color:rgba(255,160,220,.7)!important;box-shadow:0 0 14px rgba(214,32,138,.45)}
+#bar button#sfxb.pulse{animation:u-pulse 1.8s ease-out 3}
+@keyframes u-pulse{0%{box-shadow:0 0 0 0 rgba(216,180,254,.7)}100%{box-shadow:0 0 0 12px rgba(216,180,254,0)}}
+
+#pfov .pfsfx{display:flex;align-items:center;gap:14px;margin:0 0 4px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--u-border)}
+#pfov .pfsfx-t{flex:1;min-width:0}
+#pfov .pfsfx-t b{display:block;font-size:14px;color:#fff}
+#pfov .pfsfx-t span{display:block;margin-top:2px;font-size:12px;line-height:1.45;color:var(--u-text-2)}
+#pfov #pfsfx{position:relative;flex:none;width:64px;height:40px;padding:0;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.12);border:1px solid var(--u-border-strong);transition:background .2s}
+#pfov #pfsfx i{position:absolute;top:3px;left:3px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .2s}
+#pfov #pfsfx.on{background:var(--u-grad);border-color:transparent}
+#pfov #pfsfx.on i{transform:translateX(24px)}
+
+/* legendary pull: lives in #shell, above the opener, below the bars; never touches the opener itself */
+#lgx{position:fixed;inset:0;z-index:26;display:none;overflow:hidden;pointer-events:none}
+#lgx.on{display:block}
+#lgx .lg-vig{position:absolute;inset:0;opacity:0;background:radial-gradient(70% 55% at var(--cx,50%) var(--cy,50%),transparent 35%,rgba(25,8,0,.6) 100%);animation:lg-vig 2.8s ease-out forwards}
+#lgx .lg-rays{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;opacity:0;mix-blend-mode:screen;
+  background:repeating-conic-gradient(rgba(255,214,102,.55) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 38%);mask:radial-gradient(circle,#000 0,transparent 38%);animation:lg-rays 2.8s ease-out forwards}
+#lgx .lg-flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at var(--cx,50%) var(--cy,50%),rgba(255,244,200,.85),rgba(255,214,102,.25) 45%,transparent 70%);animation:lg-flash .6s ease-out forwards}
+#lgx .lg-parts i{position:absolute;bottom:-20px;left:var(--x);width:var(--s);height:var(--s);opacity:0;background:#FFE08A;box-shadow:0 0 10px 2px rgba(255,214,102,.8);transform:rotate(45deg);animation:lg-rise var(--u) ease-out var(--d) forwards}
+#lgx .lg-banner{position:absolute;left:0;right:0;top:var(--bt,90px);padding:0 12px;text-align:center;opacity:0;animation:lg-banner 2.6s ease-out forwards}
+#lgx .lg-banner b{display:block;font-size:clamp(24px,7.5vw,34px);font-weight:800;letter-spacing:.18em;padding-left:.18em;color:transparent;
+  background:linear-gradient(100deg,#fff 20%,#FFD54A 45%,#fff 55%,#FFB347) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 10px rgba(255,170,40,.85));animation:lg-shine 1.6s ease-out .2s both}
+#lgx .lg-banner span{display:block;margin-top:4px;font-size:15px;font-weight:700;color:#FFE9B0;text-shadow:0 1px 8px #000a}
+@keyframes lg-vig{0%{opacity:0}12%{opacity:1}70%{opacity:1}100%{opacity:0}}
+@keyframes lg-rays{0%{opacity:0;transform:rotate(0) scale(.5)}15%{opacity:.7}100%{opacity:0;transform:rotate(40deg) scale(1)}}
+@keyframes lg-flash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes lg-rise{0%{opacity:0;transform:translateY(0) rotate(45deg) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-105vh) rotate(225deg) scale(1)}}
+@keyframes lg-banner{0%{opacity:0;transform:scale(.6)}14%{opacity:1;transform:scale(1.1)}22%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes lg-shine{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){
+  #lgx .lg-rays,#lgx .lg-flash,#lgx .lg-parts,#lgx .lg-vig{display:none}
+  #lgx .lg-banner{animation:lg-fade 2.4s ease-out forwards}
+  #lgx .lg-banner b{animation:none;background-position:50% 0}
+  #bar button#sfxb.pulse{animation:none}
+}
+@keyframes lg-fade{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
 
 /* -- reduced motion -- */
 @media (prefers-reduced-motion:reduce){
