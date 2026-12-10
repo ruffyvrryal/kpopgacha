@@ -63,6 +63,7 @@ var S={
   win:function(c,o,t){[523,659,784,1047].forEach(function(f,i){tone(c,o,t+i*.1,f,.5,{type:'triangle',vol:.15})});tone(c,o,t+.4,1319,.8,{vol:.1})},
   lose:function(c,o,t){tone(c,o,t,392,.3,{type:'triangle',vol:.13});tone(c,o,t+.18,294,.5,{type:'triangle',vol:.12})},
   tick:function(c,o,t){tone(c,o,t,1500,.03,{type:'square',vol:.14,a:.002})},
+  discard:function(c,o,t){nz(c,o,t,.28,{type:'lowpass',f0:2400,f1:300,q:.7,vol:.35,a:.02});tone(c,o,t,520,.25,{type:'triangle',f1:260,vol:.14})},
   blip:function(c,o,t){tone(c,o,t,660,.1,{vol:.12});tone(c,o,t+.07,990,.14,{vol:.1})}
 };
 
@@ -163,6 +164,7 @@ if(op&&window.MutationObserver){
             else if(n.querySelector('.spark')){play('rare');buzz([25,30,25])}
             else play('common');
           }else if(n.classList.contains('flyc')){play('thup')}
+          else if(n.classList.contains('dupnote')){play('discard')}
         }
         if(t.id==='msg'&&/^Saved/.test(t.textContent||'')){play('saved');buzz([30,40,30])}
       }

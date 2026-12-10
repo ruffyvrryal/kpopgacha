@@ -54,3 +54,11 @@ Protected flow: idle pack, tear open, card reveal, swipe, book animation, Photob
 - 3,453 element-states (pack, cards, photobook) compared against your original: **0 differences** in DOM, computed style and layout, at 1280, 820 and 390 px wide.
 - Mobile: all 13 frames pixel-identical. Desktop/tablet: 9 of 13 pixel-identical; the other 4 are mid-animation 3D frames (pack sway, page turn). Those vary run to run even for your untouched original (control test), so they are test timing, not a visual change.
 - Eunchae has no signature (as requested); her legendary card shows normally without one.
+
+## Duplicate cards are discarded (added later, at your request)
+- When a pack is opened, a card you already own (or one that appears twice in the same pack) is a duplicate. Duplicates are **not saved** and **do not enter the photobook**: only new cards fly into the book, and the closing message says e.g. "Saved 2 cards to your K-pop photobook - 3 duplicates discarded".
+- If **every** card is a duplicate, the photobook animation is skipped: a "No new cards this time" panel appears with the usual "Open another / View photobook" buttons.
+- Flipping a duplicate now says "Duplicate: it will be discarded." The card still shows its DUPLICATE tag.
+- Existing collections are untouched (cards you already own with extra copies keep their copy counts). New duplicates simply no longer add copies.
+- Rolling it back: in `index.html`, change `var DISCARD_DUPES=true;` to `false`. That restores the old behaviour exactly (every card saved and animated).
+- Verified: a mixed pack, an in-pack repeat, an all-duplicate pack, the "Skip to photobook" button with an all-duplicate pack, an all-new pack (identical to before: 0 differing pixels, 0 style/layout differences), and the switch set to false.
