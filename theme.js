@@ -11,7 +11,7 @@ var who=$('who');if(who){var av=document.createElement('div');av.id='av';who.par
   var up=function(){av.textContent=(who.textContent||'?').trim().charAt(0)||'?';av.title=who.textContent};up();new MutationObserver(up).observe(who,{childList:true,characterData:true,subtree:true})}
 // minigame tiles
 var T={b1:['<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="5" width="11" height="14" rx="2"/><rect x="10" y="3" width="11" height="14" rx="2" fill="#ffffff22"/></svg>','Memory Match','Match each idol to her group. Clear 8 pairs in 20 moves or fewer.'],
- b2:['<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 9a3.5 3.5 0 117 0c0 2.5-3.5 3-3.5 5.5M12 18.5h.01"/></svg>','Trivia Quiz','5 questions, 15 seconds each. Get 4 right to win.'],
+ b2:['<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 9a3.5 3.5 0 117 0c0 2.5-3.5 3-3.5 5.5M12 18.5h.01"/></svg>','Trivia Quiz','5 questions, 15 seconds each. Get 4 right to win. Get the first 4 right in a row to unlock a very hard bonus question worth 2 packs.'],
  b3:['<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" opacity=".7"/></svg>','Spin &amp; Win','Spin the wheel for a 3 in 8 chance to win a pack.']};
 var hub=$('hub'),t3=document.createElement('button');t3.className='tile';t3.id='b3';hub.insertBefore(t3,hub.querySelectorAll('.sub')[1]);
 Object.keys(T).forEach(function(k){var e=$(k),v=T[k];if(e)e.innerHTML='<i class="ti">'+v[0]+'</i><div><b>'+v[1]+'</b><span>'+v[2]+'</span></div><em>Play &rarr;</em>'});

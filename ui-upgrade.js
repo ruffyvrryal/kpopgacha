@@ -180,7 +180,7 @@ function trap(container,onEsc){
   /* rules shown as chips: every item restates a rule that already exists in the game */
   var RULES={
     b1:['8 pairs','20 moves max'],
-    b2:['5 questions','15 s each','4 correct to win'],
+    b2:['5 questions','15 s each','4 correct to win','First 4 right: bonus for 2 packs'],
     b3:['3 of 8 slices win','Spin as often as you like']
   };
   var NAME={b1:'Memory Match',b2:'Trivia Quiz',b3:'Spin & Win'};
@@ -260,6 +260,15 @@ function trap(container,onEsc){
     var sp=$('spin');if(!sp)return;
     var sync=function(){sp.textContent=sp.disabled?'Spinning…':'Spin';if(sp.disabled)sp.setAttribute('aria-busy','true');else sp.removeAttribute('aria-busy')};
     watch(sp,{attributes:true,attributeFilter:['disabled']},sync);sync();
+  })();
+
+  /* ---------- bonus-question popup (4 in a row) ---------- */
+  (function bonusDlg(){
+    var bov=$('bov'),res=bov&&qs('.res',bov);if(!bov||!res)return;
+    var ico=el('div','res-ico');ico.setAttribute('aria-hidden','true');ico.textContent='\u2605';
+    res.classList.add('is-win','is-bonus');res.insertBefore(ico,res.firstChild);
+    trap(res,function(){var n=$('bno');n&&n.click()});    // Esc = cash out: the pack is already won, so it is the safe choice
+    watch(bov,{attributes:true,attributeFilter:['class']},function(){if(bov.classList.contains('show')){res.classList.remove('go');void res.offsetWidth;res.classList.add('go')}else res.classList.remove('go')});
   })();
 
   /* ---------- result dialog ---------- */

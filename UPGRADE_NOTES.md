@@ -62,3 +62,17 @@ Protected flow: idle pack, tear open, card reveal, swipe, book animation, Photob
 - Existing collections are untouched (cards you already own with extra copies keep their copy counts). New duplicates simply no longer add copies.
 - Rolling it back: in `index.html`, change `var DISCARD_DUPES=true;` to `false`. That restores the old behaviour exactly (every card saved and animated).
 - Verified: a mixed pack, an in-pack repeat, an all-duplicate pack, the "Skip to photobook" button with an all-duplicate pack, an all-new pack (identical to before: 0 differing pixels, 0 style/layout differences), and the switch set to false.
+
+## Photobook: group buttons jump straight to the idol (added later)
+- Tapping a group button (IVE, BLACKPINK, ...) now goes straight to that group's pages instead of turning every page in between. If the group is on the very next spread, you still get one natural page turn.
+- The Prev / Next buttons, swiping and the page label work as before after a jump.
+- Changed in `index.html` only (`jump()` and `render(now)`); `book3d.js` already supported an instant jump and is untouched.
+
+## Trivia Quiz: new bonus rules (added later)
+- Still 5 questions, 15 seconds each, 4 correct to win 1 pack.
+- **If the first 4 answers are all correct (4 in a row)**, a popup asks whether to continue to question 5, the bonus: "Go for the bonus" or "Cash out: take 1 pack" (Esc also cashes out).
+  - Bonus answered correctly: **2 packs**. Bonus missed (or timed out): **1 pack**. Cash out: **1 pack**.
+- **Question 5 is always a very hard question**, drawn from a bank of 32 (real names, birthplaces, birthdays, labels, debut releases). Every fact was checked against published profiles; two items I first wrote from memory turned out wrong or disputed and were dropped. Add or edit questions in the `HARD` list in `index.html`: `["Question?","Right answer","Wrong 1","Wrong 2","Wrong 3"]`.
+- If the streak is broken (a miss in questions 1-4) there is no popup: question 5 (very hard) is still asked and the old rule applies (4 of 5 correct = 1 pack).
+- Because a missed bonus still pays 1 pack, taking the bonus carries no risk; that is how it was specified.
+- Tested: streak + bonus right / wrong / cash out / Esc, and a miss in question 1 or 4 with question 5 right or wrong.

@@ -314,6 +314,8 @@ html{overflow-x:hidden}
   #games .grid{gap:6px}
   #sp>.sub{display:none}
   #sp .wheel{width:min(62vw,215px)}
+  #games .q{min-height:40px;margin-bottom:8px}
+  #games .op{min-height:48px}
   #games .res{padding:20px 18px 16px}
 }
 @media (max-height:700px){
@@ -378,6 +380,14 @@ html{overflow-x:hidden}
 #opener .dupnote i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font-style:normal;font-size:28px;line-height:1;color:#d8b4fe;background:rgba(216,180,254,.12);border:1px solid rgba(216,180,254,.35)}
 #opener .dupnote b{font-size:19px;color:#fff}
 #opener .dupnote span{font-size:14px;line-height:1.5;color:#cdbdf5}
+
+/* very hard bonus question (Q5) + the 4-in-a-row popup */
+#tr.hard #qn{color:#FFD54A}
+#tr.hard .q{color:#FFE9A8}
+#tr.hard .mg-dots li.now{background:#FFD54A;box-shadow:0 0 10px rgba(255,213,74,.8)}
+#tr.hard .mg-timer .bar div{background:linear-gradient(90deg,#ff8a3a,#FFD54A)}
+#games #bov .res p b{color:#FFE9A8}
+#games #bov .res .res-ico{font-size:32px}
 
 /* -- reduced motion -- */
 @media (prefers-reduced-motion:reduce){

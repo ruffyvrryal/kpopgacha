@@ -207,6 +207,10 @@ if(spin&&window.MutationObserver){
     var N=34,i;for(i=1;i<=N;i++){play('tick',4.1*(1-Math.pow(1-i/N,1/3)))}   // ticks slow down like the wheel
   }).observe(spin,{attributes:true,attributeFilter:['disabled']});
 }
+var bov=$('bov');
+if(bov&&window.MutationObserver){
+  new MutationObserver(function(){if(bov.classList.contains('show')){play('rare');buzz([25,30,25])}}).observe(bov,{attributes:true,attributeFilter:['class']});
+}
 var ov=$('ov');
 if(ov&&window.MutationObserver){
   new MutationObserver(function(){

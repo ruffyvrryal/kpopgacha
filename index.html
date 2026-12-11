@@ -159,7 +159,7 @@ body{background:transparent}
 <section id="hub" class="hub">
   <p class="sub">Win a game to earn 1 pack. There’s no timer between games, so you can play again right away.</p>
   <button class="tile" id="b1"><b>Memory Match</b><span>Match each idol to her group. Clear 8 pairs in 20 moves or fewer.</span></button>
-  <button class="tile" id="b2"><b>Trivia Quiz</b><span>5 questions, 15 seconds each. Get 4 right to win.</span></button>
+  <button class="tile" id="b2"><b>Trivia Quiz</b><span>5 questions, 15 seconds each. Get 4 right to win. Get the first 4 right in a row to unlock a very hard bonus question worth 2 packs.</span></button>
   <p class="sub">10 groups with their current members. Memory Match picks 8 of them each game.</p>
 </section>
 
@@ -182,6 +182,7 @@ body{background:transparent}
 </section>
 </main>
 
+<div class="ov" id="bov"><div class="res" role="dialog" aria-modal="true" aria-labelledby="bt" aria-describedby="bp"><h2 id="bt">4 in a row!</h2><p id="bp">Ready for the bonus question? It is very hard. Answer it right to win <b>2 packs</b>. Miss it and you still keep your <b>1 pack</b>.</p><div class="row"><button id="bgo">Go for the bonus</button><button class="alt" id="bno">Cash out: take 1 pack</button></div></div></div>
 <div class="ov" id="ov"><div class="res" role="dialog" aria-live="polite"><h2 id="rt"></h2><p id="rp"></p><div class="row"><button id="ro" hidden>Open pack now</button><button id="ra">Play again</button><button class="alt" id="rb">Back to games</button></div></div></div>
 
 </section>
@@ -248,8 +249,8 @@ function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.r
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function show(v){['hub','mm','tr','sp'].forEach(function(s){$(s).hidden=s!==v});stop()}
 var timer=null;function stop(){clearInterval(timer);timer=null}
-function end(win,title,text){stop();if(win){App.add()}$('ro').hidden=!win;$('ra').className=win?'alt':''
-  $('rt').textContent=title;$('rp').textContent=text+(win?' You earned 1 pack.':'');$('ov').classList.add('show');$('ra').focus()}
+function end(win,title,text,n){stop();n=n||1;if(win){for(var i=0;i<n;i++)App.add()}$('ro').hidden=!win;$('ra').className=win?'alt':''
+  $('rt').textContent=title;$('rp').textContent=text+(win?' You earned '+n+(n>1?' packs.':' pack.'):'');$('ov').classList.add('show');$('ra').focus()}
 $('ra').onclick=function(){$('ov').classList.remove('show');({mm:mm,tr:tr,sp:sp})[cur]()};
 $('rb').onclick=function(){$('ov').classList.remove('show');show('hub')};
 [].forEach.call(document.querySelectorAll('[data-back]'),function(b){b.onclick=function(){show('hub')}});
@@ -277,15 +278,62 @@ function mk(g){var gi=G.indexOf(g);
   if(Math.random()<.5){var m=rnd(g.m);return{q:'Which group is '+m+' in?',a:g.n,o:sh([g.n].concat(sh(G.filter(function(x){return x!==g})).slice(0,3).map(function(x){return x.n})))}}
   var o=sh(G.filter(function(x){return x!==g})).slice(0,3).map(function(x){return rnd(x.m)}),a=rnd(g.m);
   return{q:'Who is a member of '+g.n+'?',a:a,o:sh([a].concat(o))}}
-function tr(){cur='tr';show('tr');qs=sh(G).slice(0,5).map(mk);qi=0;sc=0;ask()}
-function ask(){done=false;var q=qs[qi];$('qn').textContent='Question '+(qi+1)+' of 5 · Score '+sc;$('qt').textContent=q.q;
+/* Very hard bonus question (question 5). Every fact below was checked against published profiles. */
+var HARD=[
+ ["What is Karina's birth name?","Yu Ji-min","Kim Min-jeong","Uchinaga Aeri","Ning Yizhuo"],
+ ["What is Giselle's birth name?","Uchinaga Aeri","Yu Ji-min","Kim Min-jeong","Ning Yizhuo"],
+ ["Which aespa member was born in Harbin, China?","Ningning","Karina","Giselle","Winter"],
+ ["Which aespa member was born on January 1, 2001?","Winter","Karina","Giselle","Ningning"],
+ ["On what date did aespa debut with 'Black Mamba'?","November 17, 2020","October 29, 2020","November 24, 2020","December 1, 2020"],
+ ["Which BLACKPINK member was born in New Zealand?","Rosé","Jisoo","Jennie","Lisa"],
+ ["Which BLACKPINK member was born in Gunpo, South Korea?","Jisoo","Jennie","Rosé","Lisa"],
+ ["Which BLACKPINK member released the first solo single, 'SOLO', in 2018?","Jennie","Jisoo","Rosé","Lisa"],
+ ["Which BLACKPINK member's solo single album is called 'Me' (2023)?","Jisoo","Jennie","Rosé","Lisa"],
+ ["In which year did Lisa release her solo single album 'Lalisa'?","2021","2019","2020","2022"],
+ ["Which BLACKPINK member was born on January 16?","Jennie","Jisoo","Rosé","Lisa"],
+ ["On what date did BLACKPINK debut?","August 8, 2016","June 1, 2016","August 8, 2017","November 12, 2016"],
+ ["Who is the oldest member of IVE?","Gaeul","Yujin","Rei","Liz"],
+ ["Which IVE member was born on August 31, 2004?","Wonyoung","Gaeul","Rei","Leeseo"],
+ ["Besides Wonyoung, which IVE member was in IZ*ONE?","Yujin","Gaeul","Rei","Leeseo"],
+ ["Which IVE member was born on February 21, 2007?","Leeseo","Rei","Liz","Gaeul"],
+ ["Which LE SSERAFIM member studied at the Dutch National Ballet Academy?","Kazuha","Sakura","Chaewon","Eunchae"],
+ ["Which LE SSERAFIM member competed on Produce 48 but did not join IZ*ONE?","Yunjin","Sakura","Chaewon","Eunchae"],
+ ["Which label manages LE SSERAFIM?","Source Music","ADOR","Belift Lab","Pledis Entertainment"],
+ ["Which LE SSERAFIM member is the group's leader?","Chaewon","Sakura","Yunjin","Kazuha"],
+ ["What is Lia's birth name?","Choi Ji-su","Hwang Ye-ji","Shin Ryu-jin","Shin Yu-na"],
+ ["Which ITZY member was born on December 9, 2003?","Yuna","Lia","Ryujin","Chaeryeong"],
+ ["What was ITZY's debut single album called?","It'z Different","It'z Icy","It'z Me","Crazy in Love"],
+ ["Which NMIXX member is the group's leader?","Haewon","Lily","Sullyoon","Bae"],
+ ["What was NMIXX's debut single album called?","Ad Mare","ENTWURF","expérgo","Fe3O4: BREAK"],
+ ["Who is the youngest member of NMIXX?","Kyujin","Lily","Haewon","Sullyoon"],
+ ["In which city was NewJeans' Hanni born?","Melbourne","Sydney","Hanoi","Seoul"],
+ ["Which NewJeans member's birth name is Pham Ngoc Han?","Hanni","Minji","Haerin","Hyein"],
+ ["Which label manages ILLIT?","Belift Lab","ADOR","Source Music","Pledis Entertainment"],
+ ["What was ILLIT's debut mini-album called?","Super Real Me","Magnetic","Not Cute Anymore","Cherish"],
+ ["What was BABYMONSTER's first EP with all seven members called?","BABYMONS7ER","Drip","Batter Up","Sheesh"],
+ ["Which company debuted the group KiiiKiii?","Starship Entertainment","YG Entertainment","JYP Entertainment","SM Entertainment"]
+];
+function hardQ(){var h=HARD[Math.floor(Math.random()*HARD.length)];return{q:h[0],a:h[1],o:sh(h.slice(1)),hard:true}}
+var bonus=false;
+function showB(){var o=$('bov');o.classList.add('show');$('bgo').focus()}
+function hideB(){$('bov').classList.remove('show')}
+$('bgo').onclick=function(){hideB();bonus=true;ask()};
+$('bno').onclick=function(){hideB();end(true,'Cashed out','You kept your 4 in a row.',1)};
+function tr(){cur='tr';show('tr');qs=sh(G).slice(0,4).map(mk).concat([hardQ()]);qi=0;sc=0;bonus=false;hideB();ask()}
+function ask(){done=false;var q=qs[qi];$('tr').classList.toggle('hard',!!q.hard);$('qn').textContent='Question '+(qi+1)+' of 5 · '+(q.hard?'Very hard · ':'')+'Score '+sc;$('qt').textContent=q.q;
   $('ops').innerHTML=q.o.map(function(o){return'<button class="op">'+o+'</button>'}).join('');
   tl=15;$('bf').style.width='100%';stop();
   timer=setInterval(function(){tl-=.1;$('bf').style.width=Math.max(0,tl/15*100)+'%';if(tl<=0)pick(null)},100)}
 $('ops').onclick=function(e){var b=e.target.closest('.op');if(b)pick(b)};
 function pick(b){if(done)return;done=true;stop();var q=qs[qi],ok=b&&b.textContent===q.a;if(ok)sc++;
   [].forEach.call($('ops').children,function(x){if(x.textContent===q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
-  setTimeout(function(){qi++;if(qi<5)ask();else if(sc>=4)end(true,'You win!',sc+' of 5 correct.');else end(false,'Not this time',sc+' of 5 correct. You need 4 to win.')},1100)}
+  setTimeout(function(){qi++;
+    if(qi===4&&sc===4){showB();return}                       // first 4 all correct (4 in a row): offer the bonus
+    if(qi<5){ask();return}
+    if(bonus&&sc===5)end(true,'Bonus cleared!','All 5 correct, including the very hard bonus.',2);
+    else if(bonus)end(true,'So close!','The bonus question got you, but 4 in a row still wins.',1);
+    else if(sc>=4)end(true,'You win!',sc+' of 5 correct.',1);
+    else end(false,'Not this time',sc+' of 5 correct. You need 4 to win.')},1100)}
 
 window.Games={hub:function(){show("hub")}};})();</script>
 <script src="supabase.js"></script><script src="cloud.js"></script><script src="three.min.js"></script><script src="pack3d.js"></script><script src="book3d.js"></script>
@@ -411,14 +459,18 @@ function buildBook(){
   Book3D.build(seq.map(function(x,i){return i==0?{cover:1}:(pinfo[i-1]?{g:pinfo[i-1].g,n:i,cs:pinfo[i-1].cs.map(function(c){return{id:c.id,own:own(c),c:RAR[ri(c)].c,lg:c.r==='legendary',no:c._no,img:c.img,r:c.r,m:c.m,g:c.g}})}:{text:String(x).replace(/<[^>]+>/g,'')});}));sh=[];p=0;
   var gt=document.getElementById('gt');gt.innerHTML='';App.GRP.forEach(function(g,i){var b=document.createElement('button');b.className='chip alt';b.textContent=g;b.onclick=function(){jump(i);};gt.appendChild(b);});}
 function setZ(){sh.forEach(function(e,i){e.style.zIndex=i<p?i:S-i;});}
-function render(){
+function render(now){
   var lk=2*p-2,ag=p>=1?(pinfo[lk]?pinfo[lk].gi:(pinfo[lk+1]?pinfo[lk+1].gi:-1)):-1;[].forEach.call(document.querySelectorAll('.chip'),function(c,i){c.className='chip'+(i==ag?'':' alt');});
-  Book3D.setPage(p,S);
+  Book3D.setPage(p,S,now);
   document.getElementById('lb').textContent=p==0?'Cover':((pinfo[lk]||pinfo[lk+1])?(pinfo[lk]||pinfo[lk+1]).g+' \u00b7 pages '+(lk+1)+'-'+Math.min(lk+2,P):'End');
   document.getElementById('pv').disabled=p==0;document.getElementById('nx').disabled=p==S;
 }
 function go(d){var k;if(d>0&&p<S){k=p;p++;}else if(d<0&&p>0){p--;k=p;}else return;render();setTimeout(setZ,800);}
-function jump(gi){var q=gsec[gi]+1,t=(q%2)?Math.floor(q/2)+1:Math.floor(q/2);var f=function(){if(p<t){go(1);setTimeout(f,260);}else if(p>t){go(-1);setTimeout(f,260);}};f();}
+function jump(gi){var q=gsec[gi]+1,t=(q%2)?Math.floor(q/2)+1:Math.floor(q/2);
+  if(t===p)return;
+  if(Math.abs(t-p)<=1){go(t>p?1:-1);return}      // the very next spread: one natural page turn
+  p=t;render(true);setZ();                         // anywhere else: go straight there, no page-by-page flipping
+}
 buildBook();setZ();render();
 document.getElementById('pv').onclick=function(){go(-1);};document.getElementById('nx').onclick=function(){go(1);};
 var free=false;
