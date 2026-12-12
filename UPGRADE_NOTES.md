@@ -2,10 +2,13 @@
 
 Scope followed from `CLAUDE.md` / `DESIGN_SPEC.md`: **Cards, Card Packs and the Photobook are untouched.**
 
-## What changed (4 files + autographs)
+## What changed (8 files + autographs)
 | File | Change |
 |---|---|
 | `ui-upgrade.css` (new) | All new styling. Every selector is scoped to `#auth`, `#bar`, `#nav`, `#games`, `#ngov`, `#pfov`. |
+| `rewards.js` (new) | The reward rules and their numbers (shards, completion rewards, daily streak). Edit the numbers at the top to rebalance. |
+| `ui-rewards.js` (new) | Daily popup, completion celebration, shard messages, account-sheet panel. |
+| `games-extra.js` (new) | The three new minigames. |
 | `ui-feel.js` (new) | Sound, vibration and the legendary reveal moment. Watches the pack opener from the outside; no opener code was edited. |
 | `ui-upgrade.js` (new) | Presentation + accessibility only. Observes existing DOM, reads `App` data. No game rules, rewards, auth or saving logic changed. |
 | `index.html` | Login form markup only (visible labels, show/hide password, tab roles) + 2 lines loading the new files. |
@@ -76,3 +79,21 @@ Protected flow: idle pack, tear open, card reveal, swipe, book animation, Photob
 - If the streak is broken (a miss in questions 1-4) there is no popup: question 5 (very hard) is still asked and the old rule applies (4 of 5 correct = 1 pack).
 - Because a missed bonus still pays 1 pack, taking the bonus carries no risk; that is how it was specified.
 - Tested: streak + bonus right / wrong / cash out / Esc, and a miss in question 1 or 4 with question 5 right or wrong.
+
+## Rewards and new ways to earn packs (added later)
+All reward progress is stored inside the player's existing save (`App.col.__meta`), so it is saved in the browser and synced to Supabase with **no database change**. "New game" resets it along with everything else.
+
+**1. Duplicate shards.** A discarded duplicate pays shards: common 5, rare 10, legendary 20. Every 50 shards turn into 1 free pack automatically (the remainder carries over). Shown while flipping a duplicate, on the "No new cards" panel, in the closing message, and in the account sheet. Numbers: `SHARD_VALUE` and `SHARDS_PER_PACK` in `rewards.js`.
+
+**2. Completion rewards.** Finish all 10 cards of an idol: +1 pack. Finish every idol of a group: +3 packs. Finish the whole album: +10 packs. Each pays once. A celebration popup appears after the pack animation, groups you finish get a star on their Photobook button and in the account sheet, and players who had already completed idols before this update receive those rewards the next time they log in.
+
+**3. Daily reward + streak.** Once per day, a popup at login (also reachable from the account sheet; a gold dot on the avatar shows when it is waiting). Day 1-6 = 1 pack, day 7 = 3 packs, then the cycle restarts. Missing a day resets the streak. Uses the player's local date; setting the phone clock backwards does not allow a second claim, but moving it forward can, because there is no server clock. Numbers: `DAILY` in `rewards.js`.
+
+**4. More ways to earn packs.** Three new minigames, each 5 rounds with 4 right winning 1 pack, and 19 more bonus questions (51 in total):
+- **Who's That Idol?** a card photo starts blurred and slowly clears; name the idol. It uses the real card photos and checks they load first; if none are available it says so instead of starting.
+- **Who's Older?** two idols, pick who was born first. Birthdays were checked against several sources; idols whose sources disagreed (Liz, Lia, Chaeryeong, Ningning, Moka) were left out.
+- **Name Scramble** unscramble an idol's name from mixed-up letters with the group as a hint.
+
+Testing flag (for you, not for players): `localStorage.setItem('kpop:nodaily','1')` stops the daily popup from appearing automatically.
+
+Verified: rules (shard maths, one-time completion, every streak case, clock set backwards), the full pack flow with mixed, repeated and all-duplicate packs, completion celebration, daily popup / claim / reload / day 7 / "Later" / missed day, all three games (win, lose, timeout, replay, back, no photos), fit on seven phone sizes, and the pack/card/photobook screens against your original (all 1,151 element-states identical; the only frame differences are the intended photobook-jump frame and 3D frames that differ between identical runs).

@@ -181,9 +181,12 @@ function trap(container,onEsc){
   var RULES={
     b1:['8 pairs','20 moves max'],
     b2:['5 questions','15 s each','4 correct to win','First 4 right: bonus for 2 packs'],
-    b3:['3 of 8 slices win','Spin as often as you like']
+    b3:['3 of 8 slices win','Spin as often as you like'],
+    b4:['5 rounds','12 s each','4 correct to win'],
+    b5:['5 rounds','8 s each','4 correct to win'],
+    b6:['5 rounds','20 s each','4 correct to win']
   };
-  var NAME={b1:'Memory Match',b2:'Trivia Quiz',b3:'Spin & Win'};
+  var NAME={b1:'Memory Match',b2:'Trivia Quiz',b3:'Spin & Win',b4:"Who's That Idol?",b5:"Who's Older?",b6:'Name Scramble'};
   Object.keys(RULES).forEach(function(k){
     var t=$(k);if(!t)return;
     var b=qs('b',t),d=qs('div>span',t),wrap=qs('div',t);
@@ -191,7 +194,7 @@ function trap(container,onEsc){
     if(d)d.id=k+'-d';
     t.setAttribute('aria-label','Play '+NAME[k]);if(d)t.setAttribute('aria-describedby',k+'-d');
   });
-  var secRules={mm:RULES.b1,tr:RULES.b2,sp:[]};   /* Spin & Win's own subtitle already states its rule */
+  var secRules={mm:RULES.b1,tr:RULES.b2,sp:[],gs:RULES.b4,gw:RULES.b5,gn:RULES.b6};   /* Spin & Win's own subtitle already states its rule */
   Object.keys(secRules).forEach(function(s){
     var sec=$(s),sub=sec&&qs('.sub',sec);if(!sub)return;
     var ul=el('ul','mg-rules');ul.setAttribute('aria-label','Rules');

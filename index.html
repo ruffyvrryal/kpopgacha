@@ -207,7 +207,7 @@ body{background:transparent}
 </section>
 </div>
 <nav id="nav" aria-label="Main"><button data-v="opener"><span>🎴</span>Packs</button><button data-v="games"><span>🎮</span>Minigames</button><button data-v="photobook"><span>📖</span>Photobook</button></nav>
-</div><script src="supabase-config.js"></script><script src="cards.js"></script><script src="cardart.js"></script>
+</div><script src="supabase-config.js"></script><script src="cards.js"></script><script src="cardart.js"></script><script src="rewards.js"></script>
 <script>
 var App={user:null,packs:0,col:{},
 LIST:[],BY:{},GRP:[],TOT:{},
@@ -247,11 +247,11 @@ var G=[
 var cur='',$=function(i){return document.getElementById(i)};
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
-function show(v){['hub','mm','tr','sp'].forEach(function(s){$(s).hidden=s!==v});stop()}
+function show(v){['hub','mm','tr','sp'].concat(window.__gxIds||[]).forEach(function(s){$(s).hidden=s!==v});stop()}
 var timer=null;function stop(){clearInterval(timer);timer=null}
 function end(win,title,text,n){stop();n=n||1;if(win){for(var i=0;i<n;i++)App.add()}$('ro').hidden=!win;$('ra').className=win?'alt':''
   $('rt').textContent=title;$('rp').textContent=text+(win?' You earned '+n+(n>1?' packs.':' pack.'):'');$('ov').classList.add('show');$('ra').focus()}
-$('ra').onclick=function(){$('ov').classList.remove('show');({mm:mm,tr:tr,sp:sp})[cur]()};
+$('ra').onclick=function(){$('ov').classList.remove('show');(({mm:mm,tr:tr,sp:sp})[cur]||function(){window.GamesX&&GamesX.replay(cur)})()};
 $('rb').onclick=function(){$('ov').classList.remove('show');show('hub')};
 [].forEach.call(document.querySelectorAll('[data-back]'),function(b){b.onclick=function(){show('hub')}});
 $('ro').onclick=function(){$('ov').classList.remove('show');App.go('opener')};$('b1').onclick=mm;$('b2').onclick=tr;function sp(){cur='sp';show('sp')}$('b3').onclick=sp;$('spin').onclick=function(){$('spin').disabled=true;__spin(function(w){$('spin').disabled=false;end(w,w?'Pack won!':'So close!',w?'The wheel landed on a pack.':'The wheel landed on a miss. Spin again!')})};
@@ -311,7 +311,26 @@ var HARD=[
  ["Which label manages ILLIT?","Belift Lab","ADOR","Source Music","Pledis Entertainment"],
  ["What was ILLIT's debut mini-album called?","Super Real Me","Magnetic","Not Cute Anymore","Cherish"],
  ["What was BABYMONSTER's first EP with all seven members called?","BABYMONS7ER","Drip","Batter Up","Sheesh"],
- ["Which company debuted the group KiiiKiii?","Starship Entertainment","YG Entertainment","JYP Entertainment","SM Entertainment"]
+ ["Which company debuted the group KiiiKiii?","Starship Entertainment","YG Entertainment","JYP Entertainment","SM Entertainment"],
+ ["Who is the oldest member of LE SSERAFIM?","Sakura","Chaewon","Yunjin","Kazuha"],
+ ["Who is the youngest member of LE SSERAFIM?","Eunchae","Sakura","Chaewon","Kazuha"],
+ ["Which LE SSERAFIM member was born in Kagoshima, Japan?","Sakura","Chaewon","Yunjin","Eunchae"],
+ ["On what date did LE SSERAFIM debut with 'Fearless'?","May 2, 2022","April 4, 2022","May 30, 2022","June 1, 2022"],
+ ["What was LE SSERAFIM's debut mini album called?","FEARLESS","ANTIFRAGILE","UNFORGIVEN","EASY"],
+ ["Who is the youngest member of NewJeans?","Hyein","Minji","Hanni","Haerin"],
+ ["Which NewJeans member was born on May 15, 2006?","Haerin","Minji","Hanni","Hyein"],
+ ["Hanni and Minji appeared in which group's 'Permission to Dance' video?","BTS","TXT","SEVENTEEN","ENHYPEN"],
+ ["Which label manages NewJeans?","ADOR","Belift Lab","Source Music","Starship Entertainment"],
+ ["Which ILLIT member was born on February 4, 2008?","Iroha","Yunah","Minju","Wonhee"],
+ ["Which IVE member was born in Japan?","Rei","Gaeul","Liz","Leeseo"],
+ ["What is Liz's birth name?","Kim Ji-won","Kim Ga-eul","Lee Hyun-seo","Jang Won-young"],
+ ["What is Leeseo's birth name?","Lee Hyun-seo","Kim Ji-won","Kim Ga-eul","Jang Won-young"],
+ ["Which BLACKPINK member was born on February 11?","Rosé","Jisoo","Jennie","Lisa"],
+ ["Which ITZY member was born on April 17, 2001?","Ryujin","Yeji","Chaeryeong","Yuna"],
+ ["Which aespa member was born on October 30, 2000?","Giselle","Karina","Winter","Ningning"],
+ ["Which group debuted on December 1, 2021?","IVE","NMIXX","aespa","ITZY"],
+ ["Which agency manages BABYMONSTER?","YG Entertainment","JYP Entertainment","SM Entertainment","HYBE"],
+ ["Which agency manages aespa?","SM Entertainment","YG Entertainment","JYP Entertainment","Starship Entertainment"]
 ];
 function hardQ(){var h=HARD[Math.floor(Math.random()*HARD.length)];return{q:h[0],a:h[1],o:sh(h.slice(1)),hard:true}}
 var bonus=false;
@@ -335,6 +354,7 @@ function pick(b){if(done)return;done=true;stop();var q=qs[qi],ok=b&&b.textConten
     else if(sc>=4)end(true,'You win!',sc+' of 5 correct.',1);
     else end(false,'Not this time',sc+' of 5 correct. You need 4 to win.')},1100)}
 
+window.GamesCore={show:show,end:end,sh:sh,rnd:rnd,stop:stop,cur:function(v){if(v!==undefined)cur=v;return cur}};
 window.Games={hub:function(){show("hub")}};})();</script>
 <script src="supabase.js"></script><script src="cloud.js"></script><script src="three.min.js"></script><script src="pack3d.js"></script><script src="book3d.js"></script>
 <script>(function(){var fin=false;
@@ -354,11 +374,17 @@ function open(){
   Pack3D.tear();
   setTimeout(build,1300);
 }
+var shardInfo=null,compEv=[];
 var DISCARD_DUPES=true;   // true: duplicates are discarded (not saved, not animated into the book). false: old behaviour.
 function build(){
   stage.style.display='none';hand.style.display='flex';hand.innerHTML='<div class="pile" id="pile"></div>';
   pile=document.getElementById('pile');cards=[];idx=0;sw=null;window.__seen={};
   for(var i=0;i<5;i++){cards.push(mk(i));}App.gain(cards.filter(function(c){return !DISCARD_DUPES||c._new}).map(function(c){return c._id}));
+  shardInfo=null;compEv=[];
+  if(window.Rewards){
+    if(DISCARD_DUPES){var sg=0;cards.forEach(function(c){if(!c._new){c._sh=Rewards.shardValue(c._id);sg+=c._sh}});if(sg)shardInfo=Rewards.addShards(sg)}   // each discarded duplicate pays shards
+    compEv=Rewards.checkComplete();                                                                                                                       // idol / group completed by the new cards?
+  }
   msg.textContent='5 cards. Tap the top card to flip it';
   btns.style.display='flex';btns.innerHTML='<button class="alt" id="skip">Skip to photobook</button>';
   document.getElementById('skip').onclick=function(){idx=5;book();};
@@ -385,7 +411,7 @@ window.addEventListener('pointermove',function(e){
 });
 window.addEventListener('pointerup',function(){
   if(!sw||idx>=5){sw=null;return;}var d=cards[idx],s=sw;sw=null;
-  if(!isOpen(d)){d.querySelector('.flip').classList.add('open');setTimeout(function(){burst(d._r);},300);msg.textContent='Card '+(idx+1)+' of 5. '+((DISCARD_DUPES&&!d._new)?'Duplicate: it will be discarded. ':'')+'Swipe it away';return;}
+  if(!isOpen(d)){d.querySelector('.flip').classList.add('open');setTimeout(function(){burst(d._r);},300);msg.textContent='Card '+(idx+1)+' of 5. '+((DISCARD_DUPES&&!d._new)?'Duplicate: discarded'+(d._sh?' (+'+d._sh+' shards)':'')+'. ':'')+'Swipe it away';return;}
   if(!s.m){msg.textContent='Swipe the card away';return;}
   d.style.transition='';
   if(Math.hypot(s.dx,s.dy)>70){var n=Math.hypot(s.dx,s.dy);d.style.transform='translate('+(s.dx/n*450)+'px,'+(s.dy/n*450)+'px) rotate('+(s.dx*0.2)+'deg)';d.style.opacity=0;d.style.pointerEvents='none';idx++;
@@ -406,9 +432,10 @@ function burst(r){
 }
 function slots(n){var h='';for(var i=0;i<n;i++)h+='<div class="slot"></div>';return h;}
 function noNew(dn){
-  hand.innerHTML='<div class="dupnote" role="status"><i aria-hidden="true">\u267B</i><b>No new cards this time</b><span>'+dn+(dn===1?' duplicate was':' duplicates were')+' discarded, so nothing was added to your photobook.</span></div>';
+  hand.innerHTML='<div class="dupnote" role="status"><i aria-hidden="true">\u267B</i><b>No new cards this time</b><span>'+dn+(dn===1?' duplicate was':' duplicates were')+' discarded, so nothing was added to your photobook.</span>'+(shardInfo?'<small>+'+shardInfo.added+' shards \u00B7 '+(shardInfo.packs?'free pack unlocked!':shardInfo.shards+'/'+Rewards.SHARDS_PER_PACK+' to your next free pack')+'</small>':'')+'</div>';
   msg.textContent='All '+dn+(dn===1?' card was a duplicate':' cards were duplicates');btns.style.display='none';
   fin=true;btns.style.display='flex';btns.innerHTML='<button id="again"></button><button class="alt" id="viewbk">View photobook</button>';document.getElementById('again').onclick=function(){if(App.packs>0)reset();else App.go('games')};document.getElementById('viewbk').onclick=function(){App.go('photobook')};sync();
+  if(window.Rewards&&Rewards.afterPack)Rewards.afterPack({shard:shardInfo,events:compEv});
 }
 function book(){
   var list=cards.filter(function(c){return !DISCARD_DUPES||c._new}),dn=cards.length-list.length;
@@ -424,8 +451,8 @@ function book(){
     void f.offsetWidth;f.style.transform='translate('+(sr.left+sr.width/2-sx-20)+'px,'+(sr.top+sr.height/2-sy-30)+'px) scale(.8)';
     setTimeout(function(){sl[i].style.setProperty('--c',d._r.c);sl[i].innerHTML=CardArt.face(App.BY[d._id]);sl[i].classList.add('full','nb');f.remove();},520);
   },1700+i*280);});
-  setTimeout(function(){cv.classList.remove('open');bk.classList.remove('open');msg.textContent='Saved '+list.length+' card'+(list.length>1?'s':'')+' to your K-pop photobook'+(dn?' \u00B7 '+dn+(dn===1?' duplicate':' duplicates')+' discarded':'');
-    fin=true;btns.style.display='flex';btns.innerHTML='<button id="again"></button><button class="alt" id="viewbk">View photobook</button>';document.getElementById('again').onclick=function(){if(App.packs>0)reset();else App.go('games')};document.getElementById('viewbk').onclick=function(){App.go('photobook')};sync();},1700+list.length*280+900);
+  setTimeout(function(){cv.classList.remove('open');bk.classList.remove('open');msg.textContent='Saved '+list.length+' card'+(list.length>1?'s':'')+' to your K-pop photobook'+(dn?' \u00B7 '+dn+(dn===1?' duplicate':' duplicates')+' discarded':'')+(shardInfo?' \u00B7 +'+shardInfo.added+' shards':'');
+    fin=true;btns.style.display='flex';btns.innerHTML='<button id="again"></button><button class="alt" id="viewbk">View photobook</button>';document.getElementById('again').onclick=function(){if(App.packs>0)reset();else App.go('games')};document.getElementById('viewbk').onclick=function(){App.go('photobook')};sync();if(window.Rewards&&Rewards.afterPack)Rewards.afterPack({shard:shardInfo,events:compEv});},1700+list.length*280+900);
 }
 function reset(){
   hand.style.display='none';hand.innerHTML='';pile=null;stage.style.display='flex';pack.classList.remove('tear','pop');pack.style.opacity='';busy=false;
@@ -548,7 +575,9 @@ document.querySelector('.acard').prepend(hero)})();
 </script>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="ui-upgrade.css">
+<script src="games-extra.js"></script>
 <script src="ui-upgrade.js"></script>
+<script src="ui-rewards.js"></script>
 <script src="ui-feel.js"></script>
 </body>
 </html>

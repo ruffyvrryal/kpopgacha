@@ -219,6 +219,16 @@ if(ov&&window.MutationObserver){
   }).observe(ov,{attributes:true,attributeFilter:['class']});
 }
 
+/* new minigames report each answer */
+document.addEventListener('kpop:answer',function(e){var ok=e.detail&&e.detail.ok;if(ok===true){play('right');buzz(20)}else{play('wrong');buzz([30,40,30])}});
+/* reward events: daily claim, completion, shards turned into a pack */
+document.addEventListener('kpop:reward',function(e){
+  var t=e.detail&&e.detail.type;
+  if(t==='daily'){play('saved');buzz([30,40,30])}
+  else if(t==='complete'){play('win');buzz([40,30,80])}
+  else if(t==='shardpack'){play('saved');buzz(25)}
+});
+
 /* testing hook (also lets sounds be rendered offline) */
 window.KpopSfx={isOn:function(){return on},set:setOn,play:play,sounds:S};
 })();
